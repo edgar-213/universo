@@ -1,0 +1,13 @@
+.vaquita-sorpresa{position:relative;margin:-2.6rem .6rem .8rem;z-index:4;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end}
+.vaquita-boton{pointer-events:auto;display:block;width:83px;height:72px;padding:0;border:0;background:none;cursor:pointer;border-radius:45%;filter:drop-shadow(0 3px 4px #1a0d2530)}
+.vaquita-boton svg{display:block;width:100%;height:100%;overflow:hidden}
+.vaquita-boton:focus-visible{outline:2px solid #f2d5ef;outline-offset:4px}
+.vaquita-cabeza{transform:translateY(23px) rotate(-7deg);transform-origin:60px 85px;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.vaquita-boton:hover .vaquita-cabeza{transform:translateY(16px) rotate(-3deg)}
+.vaquita-despierta .vaquita-cabeza,.vaquita-despierta .vaquita-boton:hover .vaquita-cabeza{transform:translateY(0) rotate(3deg)}
+.vaquita-mensaje{pointer-events:auto;width:min(100%,350px);margin:.5rem 0;padding:1.3rem;border:1px solid #e0b9e35c;border-radius:22px 5px 22px 22px;background:linear-gradient(140deg,#4b315b,#30213f);box-shadow:0 12px 25px #170c2430;animation:vaquita-notita .4s ease-out both}
+.vaquita-mensaje[hidden]{display:none!important}
+.vaquita-frase{font:italic 500 clamp(1.3rem,4.5vw,1.6rem)/1.5 var(--titulo);color:#f4d9ee;overflow-wrap:anywhere}
+.vaquita-firma{font:.75rem/1.8 var(--texto);color:#d1b6d9;margin-top:.8rem}
+@keyframes vaquita-notita{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.vaquita-cabeza{transition:none}.vaquita-mensaje{animation:none}}
