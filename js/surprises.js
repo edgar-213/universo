@@ -16,7 +16,6 @@
   const jardin = bloque('jardin-lyly', 'Un jardín para mi rosa', 'Toca una semilla. Cada flor guarda algo que amo de ti.');
   const semillas = crear('div', 'semillas');
   let abiertas = new Set();
-  try { const datos = JSON.parse(localStorage.getItem('lyly-jardin-v1') || '[]'); if (Array.isArray(datos)) abiertas = new Set(datos.filter(id => razones.some(r => r[0] === id))); } catch {}
   const mensaje = crear('p', 'jardin-mensaje', 'Mi niña, este jardín va floreciendo contigo.'); mensaje.setAttribute('aria-live', 'polite');
   const cuenta = crear('p', 'jardin-cuenta');
   const actualizar = () => { cuenta.textContent = abiertas.size === razones.length ? 'Todas tus flores están despiertas. Puedes volver a tocarlas para leer sus mensajes. ♡' : `${abiertas.size} de ${razones.length} flores despiertas`; };
@@ -26,7 +25,7 @@
     b.append(crear('span', '', nombre));
     const pintar = () => { b.classList.toggle('florecida', abiertas.has(id)); b.setAttribute('aria-label', (abiertas.has(id) ? 'Leer la flor: ' : 'Hacer florecer: ') + nombre); };
     pintar();
-    b.addEventListener('click', () => { abiertas.add(id); pintar(); mensaje.textContent = texto; actualizar(); try { localStorage.setItem('lyly-jardin-v1', JSON.stringify([...abiertas])); } catch {} });
+    b.addEventListener('click', () => { abiertas.add(id); pintar(); mensaje.textContent = texto; actualizar();  });
     semillas.append(b);
   });
   jardin.append(semillas, mensaje, cuenta); actualizar();
