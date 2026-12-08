@@ -1,0 +1,1 @@
+Opcional: ilustraciones propias de capítulos. Indica su ruta en data/story.js (imagen).

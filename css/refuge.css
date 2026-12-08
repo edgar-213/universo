@@ -1,0 +1,10 @@
+.mensajes{grid-template-columns:1fr;align-items:start}
+.refugio-carta{border:1px solid #d2b3ec40;border-radius:20px;background:linear-gradient(135deg,#d5b2f414,#f4b8d008);overflow:hidden;box-shadow:0 10px 25px #13091d20}
+.refugio-carta summary{cursor:pointer;display:flex;align-items:center;gap:1rem;padding:1.2rem;list-style:none;min-height:90px;font:500 1.5rem/1.25 var(--titulo);color:#ebd7f6}
+.refugio-carta summary::-webkit-details-marker{display:none}
+.refugio-carta summary::after{content:'+';margin-left:auto;font:400 1.3rem var(--texto);color:#cfb4e5}
+.refugio-carta[open] summary::after{content:'−'}
+.refugio-icono{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #e4cafa30;border-radius:50%;font-size:1.6rem;color:#d6b1f3;background:#caa1e914}
+.refugio-carta[open]{background:linear-gradient(145deg,#d5b2f423,#f4b8d00d);border-color:#d5b2f480}
+.refugio-texto{padding:0 1.3rem 1.4rem;color:#eee0f4;line-height:1.85;font-size:1rem}
+@media(min-width:600px){.mensajes{grid-template-columns:1fr 1fr}.refugio-carta summary{font-size:1.3rem;gap:.7rem}}

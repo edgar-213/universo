@@ -1,0 +1,1 @@
+Coloca aquí tus fotografías (ej. recuerdo-01.jpg) y regístralas en data/media.js

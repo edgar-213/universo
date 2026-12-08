@@ -1,0 +1,1 @@
+Opcional: una imagen propia para la portada. Regístrala en data/media.js (portada).

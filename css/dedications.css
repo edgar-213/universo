@@ -1,0 +1,14 @@
+.dedicatorias{display:grid;gap:1.6rem;margin:2.5rem 0}
+.dedicatoria{position:relative;padding:clamp(1.4rem,5vw,2.8rem);border:1px solid rgba(233,213,163,.24);border-radius:26px;background:radial-gradient(ellipse at top right,rgba(244,184,208,.12),transparent 65%),rgba(41,27,77,.7);box-shadow:0 16px 50px rgba(0,0,0,.12);overflow:hidden}
+.dedicatoria-etiqueta{font-size:.73rem;text-transform:uppercase;letter-spacing:.19em;color:var(--oro);margin:0 0 .8rem}
+.dedicatoria h3{font:500 clamp(1.8rem,6vw,2.6rem)/1.18 var(--titulo);color:var(--rosa);margin:0 0 1.2rem;text-wrap:balance}
+.dedicatoria p:not(.dedicatoria-etiqueta){line-height:1.9;margin:1rem 0;max-width:62ch}
+.dedicatoria img{display:block;width:100%;max-height:560px;object-fit:contain;border-radius:16px;margin:1.5rem auto;background:rgba(0,0,0,.12)}
+.dedicatoria-pequena{background:radial-gradient(ellipse at top,rgba(233,213,163,.13),transparent 70%),rgba(41,27,77,.8);border-color:rgba(233,213,163,.4)}
+.dedicatoria-pequena h3{color:var(--oro)}
+.musica-boton::before{content:'♫';font-size:1.15rem}
+.foto-girada{position:relative;display:block;aspect-ratio:16/9;overflow:hidden}
+.foto-girada img{position:absolute;left:50%;top:50%;width:56.25%;height:177.7778%;max-height:none;margin:0;object-fit:contain;transform:translate(-50%,-50%) rotate(var(--giro));border-radius:0}
+.dedicatoria-marco{margin:1.5rem 0;border-radius:16px;background:rgba(0,0,0,.12)}
+.dedicatoria-pequena>img{max-width:265px;height:auto}
+#visor .foto-girada{width:min(80vw,900px);height:auto;aspect-ratio:16/9}

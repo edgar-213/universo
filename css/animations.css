@@ -1,0 +1,19 @@
+@keyframes aparecer{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes flotar{50%{transform:translateY(-9px)}}
+@keyframes onda{50%{transform:scaleY(.3)}}
+@keyframes caer{to{transform:translate(var(--dx),var(--dy)) rotate(300deg);opacity:0}}
+@keyframes desplegar{from{opacity:0;transform:perspective(900px) rotateX(-35deg) translateY(-20px)}to{opacity:1;transform:none}}
+
+.portada{transition:opacity 1.2s ease,transform 1.2s ease}
+.portada.saliendo{opacity:0;transform:scale(1.07);pointer-events:none}
+.portada>*:not(.luna){animation:aparecer 1.2s ease both}
+.portada h1{animation-delay:.25s}.portada p{animation-delay:.55s}.portada .boton{animation-delay:.9s}
+.portada-arte svg,.rosa-central svg{animation:flotar 6s ease-in-out infinite}
+.vista,.pagina{animation:aparecer .7s ease both}
+.papel{animation:desplegar 1s ease both;transform-origin:top}
+.flor[aria-expanded="true"] span{display:block;animation:aparecer .6s ease both}
+#visor[open]{animation:aparecer .35s ease}
+.sonando .ondas i,.tarjeta.sonando .barras i{animation:onda 1s ease-in-out infinite}
+.ondas i:nth-child(2),.barras i:nth-child(3n){animation-delay:-.35s!important}
+.ondas i:nth-child(3),.barras i:nth-child(3n+1){animation-delay:-.65s!important}
+.petalo{animation:caer 1.8s ease-out forwards}

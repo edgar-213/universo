@@ -1,0 +1,19 @@
+/* La base está pensada para móvil; aquí solo ajustes */
+@media (max-width:359px){
+  main{padding-left:.8rem;padding-right:.8rem}
+  .mensajes{grid-template-columns:1fr}
+  .menu a{font-size:.68rem}
+  .libro-nav .boton{padding:.5rem .6rem;font-size:.9rem}
+}
+@media (min-width:600px){
+  .album{columns:3}
+  .libro{padding:2.5rem 3rem}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .portada-arte{width:120px}
+  .luna{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .petalo{display:none}
+}

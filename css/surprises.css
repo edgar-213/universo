@@ -1,0 +1,29 @@
+.sorpresa{margin-top:2rem;padding:clamp(1.2rem,5vw,2rem);border:1px solid #d4b4ee38;border-radius:26px;background:radial-gradient(ellipse at top right,#cca1ed14,transparent 70%),#ffffff04}
+.sorpresa-etiqueta{font-size:.62rem;text-transform:uppercase;letter-spacing:.2em;color:#c9a7df;margin-bottom:.7rem}
+.sorpresa h3{font:500 clamp(1.8rem,6vw,2.4rem)/1.15 var(--titulo);color:#e9d5f6}
+.sorpresa-intro{font-size:.88rem;color:#cdbbd8;line-height:1.7;margin:1rem 0}
+.semillas{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.4rem 0;border-bottom:1px solid #c5a8dc33;padding-bottom:1rem}
+.semilla{min-width:0;border-radius:15px;padding:.3rem;background:#d7b7ee08;transition:background .4s}
+.semilla:hover{background:#d7b7ee14}
+.semilla svg{display:block;width:100%;max-height:135px;overflow:visible}
+.semilla>span{display:block;min-height:2.5em;font-size:.7rem;color:#dcc4ed;line-height:1.4;margin:.5rem 0}
+.tierra{fill:#a888b133}.grano{fill:#d8b5f8;transition:opacity .4s}
+.flor-crece{transform:scaleY(.05);transform-origin:50px 117px;opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.corola{fill:var(--tono-flor)}
+.florecida .flor-crece{transform:scaleY(1);opacity:1}.florecida .grano{opacity:0}
+.jardin-mensaje{font:italic 500 1.35rem/1.65 var(--titulo);color:#f2ddf0;min-height:5em}
+.jardin-cuenta{font-size:.73rem;color:#bda4ce;margin-top:1rem}
+.cajita-recuerdo,.ocurrencia{border:1px solid #d0afeb33;border-radius:16px;padding:.4rem 1rem;background:#ceaaef08;margin-top:.8rem}
+.cajita-recuerdo summary,.ocurrencia summary{cursor:pointer;min-height:48px;padding:.7rem 0;color:#e3c9f3;font-size:.93rem}
+.cajita-recuerdo p,.ocurrencia p{font-size:.93rem;line-height:1.85;margin:.5rem 0 1rem;color:#e5d5ee}
+.abrazo-lyly{text-align:center;overflow:hidden}
+.corazon-abrazo{display:grid;place-items:center;position:relative;width:100px;height:100px;margin:1.8rem auto;border-radius:50%;font:500 4rem/1 var(--titulo);color:#e3b5ee;background:#c69aea17;border:1px solid #e3b5ee55;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .6s,box-shadow .6s}
+.corazon-abrazo::before{content:'';position:absolute;inset:0;border:1px solid #ddafff60;border-radius:50%;opacity:0;pointer-events:none}
+.abrazando::before{animation:expandir-abrazo 1.6s ease-out both}
+.abrazo-recibido{background:#c69aea38;box-shadow:0 0 60px 25px #c69aea25}
+.abrazo-respuesta{color:#e7c9e8;font:italic 500 1.3rem/1.6 var(--titulo)}
+.creditos-amor{text-align:center;margin:3.5rem auto 1rem;padding:1.8rem .5rem 0;border-top:1px solid #d0afe622;max-width:430px;color:#bd9ed0}
+.creditos-amor>span{font:italic 500 1.25rem var(--titulo);color:#e0bce9}
+.creditos-amor p{font-size:.73rem;line-height:1.8;margin-top:.7rem}
+@keyframes expandir-abrazo{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.flor-crece,.grano,.corazon-abrazo{transition:none}.abrazando::before{animation:none;opacity:.5}}

@@ -1,0 +1,29 @@
+/* Una lectura tranquila dentro del universo lila. */
+.libro-cerrado .lamina-ilustrada{width:220px;max-width:100%;filter:none;margin:.7rem auto 1.2rem}
+.libro-abierto .lamina-ilustrada{width:190px;max-width:100%;filter:none;margin:1.2rem auto 1.6rem}
+.libro-abierto .num{text-align:center;margin-bottom:.9rem}
+.libro-abierto h3{text-wrap:balance;text-align:center;line-height:1.22}
+.libro-abierto .prosa{max-width:39ch;margin:1.4rem auto 0}
+.libro-abierto .prosa p{line-height:1.85}
+.libro-abierto .folio::before{content:'❧';display:block;letter-spacing:0;margin-bottom:.65rem;color:#a67e9e}
+.libro-abierto .lista{padding:0;margin-top:1.8rem}
+.libro-abierto .lista button{padding:1rem .2rem;border-radius:0;border-width:0 0 1px;background:transparent;text-align:left;line-height:1.45;gap:1rem}
+.libro-abierto .lista small{letter-spacing:.15em;font-size:.6rem;color:#98748f;margin-bottom:.35rem}
+.rincon-selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px;border:1px solid #d9bbed40;border-radius:22px;background:#160d2690;margin:1.8rem 0 .5rem}
+.rincon-opcion{min-height:48px;border:1px solid transparent;border-radius:16px;background:transparent;color:#d5c3df;font:500 .86rem var(--texto);padding:.65rem .3rem;transition:background .25s,color .25s}
+.rincon-opcion[aria-selected=true]{background:linear-gradient(135deg,#e1c0f5,#bfa1dc);border-color:#ecd5ff;color:#342143;box-shadow:0 3px 14px #0b041b40}
+.rincon-opcion:focus-visible{outline:2px solid #f0d7ff;outline-offset:3px}
+.rincon-panel[hidden]{display:none!important}
+.rincon-panel:not([hidden]){animation:rincon-aparece .35s ease both}
+.rincon-descripcion{text-align:center;color:#d1bbdc;font:italic 1.15rem/1.6 var(--titulo);margin:1rem auto 1.8rem;max-width:34ch}
+#descanso .refugio-carta{border-radius:5px 19px 19px 5px;border-color:#cba4e33d;background:linear-gradient(110deg,#caa3e212,#ffffff03);box-shadow:inset 4px 0 #b38acc30,0 8px 20px #0d071321}
+#descanso .refugio-carta summary{min-height:100px;font-size:1.3rem;padding:1.15rem;gap:.8rem}
+#descanso .refugio-carta[open]{border-color:#d9b7f080;background:linear-gradient(135deg,#caa3e21d,#ffffff05)}
+#descanso .refugio-icono{border-radius:14px;background:#d7b0eb0c;border-color:#d7b0eb35;font-size:1.5rem}
+#descanso .refugio-texto{padding:0 1.3rem 1.3rem;line-height:1.9}
+.refugio-firma{font:italic 1.15rem/1.6 var(--titulo);color:#d7b6e5;margin:1.2rem 0 0;text-align:right}
+.rincon-panel>.sorpresa:first-of-type{margin-top:1rem}
+#descanso .sorpresa{box-shadow:0 12px 32px #10071b25;background:linear-gradient(145deg,#cfaded0d,#281a3d55)}
+@keyframes rincon-aparece{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(min-width:960px){.lamina-libro .lamina-ilustrada{width:300px}.pliego-libro>.pagina h3{font-size:1.9rem}.lamina-libro{justify-content:flex-start;padding-top:3rem;background:radial-gradient(ellipse at 40% 40%,#eedbed80,transparent 65%),linear-gradient(90deg,#fff7e8 90%,#bfa99266)}}
+@media(prefers-reduced-motion:reduce){.rincon-panel:not([hidden]){animation:none}.rincon-opcion{transition:none}}

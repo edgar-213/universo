@@ -1,0 +1,27 @@
+.portada{width:min(760px,calc(100% - 28px));margin:18px auto;min-height:calc(100dvh - 36px);padding:clamp(1.8rem,5vw,3rem) clamp(1rem,5vw,3.8rem);gap:1rem;border:1px solid #c18bf17a;border-radius:36px;background:radial-gradient(ellipse at 2% 0,#8740b83d,transparent 37%),radial-gradient(ellipse at 97% 90%,#803ea13b,transparent 35%),linear-gradient(155deg,#28153eeb,#170e2bf5 58%,#231331f5);box-shadow:inset 0 0 0 3px #ca90fa08,inset 0 0 55px #bd75f90c,0 0 55px #7b3ba021}
+.portada::before{inset:7px;border-radius:30px;border-color:#d5a2fc16}
+.portada::after{background:radial-gradient(1px 1px at 12% 24%,#e9d0ff 80%,transparent),radial-gradient(1px 1px at 87% 13%,#efd4ff 80%,transparent),radial-gradient(1px 1px at 92% 62%,#e9d0ff 80%,transparent),radial-gradient(1px 1px at 9% 77%,#e9d0ff 80%,transparent);position:absolute;inset:0;content:'';pointer-events:none;z-index:-1}
+.portada .luna{display:none}
+.portada .portada-etiqueta{font-size:clamp(.56rem,2vw,.72rem);letter-spacing:.25em;max-width:100%;color:#e5c5f4;line-height:1.8}
+.portada-arte{width:min(430px,100%,40vh);margin:-1rem 0 -1.8rem}
+.portada-arte img{width:100%;display:block;aspect-ratio:15/11;border-radius:0;object-fit:contain;filter:drop-shadow(0 0 18px #b05add30)}
+.portada h1{font-size:clamp(2.35rem,8.5vw,4.4rem);line-height:1.02;margin:.2rem 0 .6rem}
+.portada h1 em{position:relative;color:#dfb4f6}
+.portada h1 em::after{content:'';position:absolute;left:10%;right:10%;height:10px;bottom:-12px;border-bottom:1px solid #c787ef9c;border-radius:50%;transform:rotate(-3deg)}
+.portada .portada-dedicatoria{font-size:clamp(1.1rem,3.7vw,1.4rem);max-width:33ch;line-height:1.5;margin:.6rem 0 0;color:#f0e0f5}
+.tiempo-juntos{position:relative;width:100%;max-width:510px;padding:1.1rem .8rem .9rem;border-radius:25px;border:1px solid #d2a4f371;background:linear-gradient(150deg,#bf7cff1c,#dec2ff07 50%,#b17ce920);box-shadow:inset 0 1px 0 #f2d7ff70,0 0 25px #b56fed12;margin:.4rem auto}
+.tiempo-juntos::before{content:'';position:absolute;top:-2px;left:9%;width:32%;height:2px;background:linear-gradient(90deg,transparent,#f8dbff,transparent);box-shadow:0 0 10px #e5a5ff}
+.tiempo-juntos .tiempo-etiqueta{font-size:.83rem;color:#efdefa;letter-spacing:.07em;font-style:normal}
+.tiempo-juntos .tiempo-etiqueta::before{content:'♡';margin-right:.5rem;color:#d2a4f6;font-size:1.1rem}
+.reloj-amor{gap:0;margin:.8rem 0;padding:.7rem .2rem;border:1px solid #d8adff14;background:#15092230;border-radius:18px}
+.reloj-amor span{position:relative;font-size:.65rem;color:#e0ccea;padding:.1rem .2rem}
+.reloj-amor span+span::before{content:'';position:absolute;left:0;top:20%;height:60%;width:1px;background:linear-gradient(transparent,#dfbcfa55,transparent)}
+.reloj-amor strong{font-size:clamp(2rem,7vw,3rem);line-height:1.05;text-shadow:0 0 16px #e6baff30;margin:.2rem 0 .3rem}
+.tiempo-juntos .tiempo-pie{font-size:.62rem;color:#cfb7df;letter-spacing:.02em}
+.portada #abrir{display:flex;align-items:center;justify-content:center;gap:.7rem;width:min(100%,380px);min-height:58px;border:1px solid #f3d8ffb3;border-radius:99px;background:linear-gradient(120deg,#e4b5fc,#c89aef 65%,#ae7be5);box-shadow:inset 0 2px 3px #fff8,0 0 9px #d79bfa55,0 8px 30px #b363ed33;color:#301b48;font-size:clamp(.85rem,3.2vw,1rem);padding:.8rem 1rem;transition:transform .3s,box-shadow .3s}
+.portada #abrir::after{content:'→';display:grid;place-items:center;border-radius:50%;background:#9b63c650;border:1px solid #f0caff77;width:32px;height:32px;font-size:1.2rem;flex:none}
+.portada #abrir:hover{transform:translateY(-2px);box-shadow:inset 0 2px 3px #fff8,0 0 20px #d79bfa66,0 8px 35px #b363ed55}
+.portada .portada-firma{font:italic 500 1.05rem/1.5 var(--titulo);color:#ddc9e7}
+.portada-firma::after{content:'∞';display:block;font:500 1.7rem var(--titulo);color:#c48de7;margin-top:.4rem}
+@media(max-width:359px){.portada{width:calc(100% - 16px);padding:1.5rem .85rem;border-radius:26px}.portada h1{font-size:2.1rem}.tiempo-juntos .tiempo-pie{font-size:.55rem}}
+@media(prefers-reduced-motion:reduce){.portada #abrir{transition:none}}

@@ -1,0 +1,10 @@
+.escenario-libro{position:relative;transform:perspective(1600px) translate3d(var(--libro-x,0px),var(--libro-y,0px),0) rotateX(var(--libro-rx,0deg)) rotateY(var(--libro-ry,0deg));transform-origin:center 45%;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.escenario-libro.libro-arrastrando{transition:none;cursor:grabbing}
+.escenario-libro.libro-movible{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.escenario-libro::after{content:'';position:absolute;bottom:8px;left:15%;right:15%;height:20px;border-radius:50%;background:#08031055;filter:blur(20px);z-index:-1;pointer-events:none}
+.controles-libro-3d{display:flex;justify-content:center;gap:.6rem;margin:1.2rem 0 .4rem}
+.controles-libro-3d button{min-height:44px;padding:.6rem 1rem;border-radius:99px;border:1px solid #c795e963;color:#e5cbf4;background:linear-gradient(140deg,#b478df22,#4c245e33);font-size:.78rem;box-shadow:inset 0 1px 0 #efcfff22}
+.controles-libro-3d button[aria-pressed="true"]{background:linear-gradient(130deg,#d4a3ef66,#9b5fc44d);border-color:#e1b5f9;color:#fff0ff}
+.ayuda-libro-3d{text-align:center;max-width:46ch;margin:.3rem auto 1rem;font-size:.7rem;color:#c7afd3;line-height:1.6}
+#cuento:has(.libro-cerrado) .cerrar-libro,#cuento:has(.libro-cerrado) .ayuda-libro{display:none}
+@media(prefers-reduced-motion:reduce){.escenario-libro{transition:none}}

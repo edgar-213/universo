@@ -1,0 +1,12 @@
+# Archivos locales y credenciales
+.env
+.env.*
+!.env.example
+node_modules/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log
+*.tmp
+*.bak

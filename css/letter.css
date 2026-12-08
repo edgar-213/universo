@@ -1,0 +1,66 @@
+.escena-carta{perspective:1200px;margin:1.8rem auto 0}
+.escena-carta .sobre{position:relative;isolation:isolate;overflow:visible;background:linear-gradient(140deg,#cba5e3,#a77dc5);color:#472d5d;border:1px solid #ead4ff8c;border-radius:12px;box-shadow:0 24px 50px #0e071d50,inset 0 0 40px #f1dfff25;transform-style:preserve-3d;min-height:240px;max-width:540px;margin:3rem auto 0}
+.sobre::before{content:'';position:absolute;inset:0;z-index:2;border-radius:12px;background:linear-gradient(150deg,transparent 49.5%,#e1c8ee 50%) left/50% 100% no-repeat,linear-gradient(210deg,transparent 49.5%,#d5b7e8 50%) right/50% 100% no-repeat;pointer-events:none}
+.sobre::after{content:'';position:absolute;inset:0;z-index:2;clip-path:polygon(0 100%,50% 46%,100% 100%);background:linear-gradient(#d7b8e9,#bf98d8);border-radius:0 0 12px 12px;pointer-events:none}
+.solapa-carta{position:absolute;inset:0 0 42%;z-index:4;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(160deg,#e7d2f3,#c29edb);backface-visibility:visible;pointer-events:none;transition:transform .65s cubic-bezier(.4,0,.2,1),filter .65s}
+.sobre .sello{position:absolute;left:calc(50% - 28px);top:40%;z-index:5;width:56px;height:56px;background:radial-gradient(circle at 30% 25%,#b97ba4,#794e8b);color:#ffe4f5;border:3px double #e7b9d482;box-shadow:0 5px 12px #4d285345;transition:opacity .25s,transform .35s}
+.sobre>span:last-child{position:absolute;bottom:14%;left:0;right:0;z-index:3;font:500 1.2rem var(--titulo);letter-spacing:.03em}
+.carta-asomada{position:absolute;left:10%;right:10%;top:12%;height:75%;border-radius:7px 7px 0 0;background:linear-gradient(130deg,#fffaf1,#f3e5d0);z-index:1;display:flex;flex-direction:column;gap:1rem;align-items:center;padding:1.6rem 1rem;color:#805985;box-shadow:0 0 20px #54325320;transform:translateY(0);opacity:0;pointer-events:none}
+.lineas-carta{font:italic 500 1rem var(--titulo);border-top:1px solid #c3a2ad66;padding-top:1rem}
+.sobre-abriendo .solapa-carta{transform:rotateX(-180deg);filter:brightness(.85)}
+.sobre-abriendo .sello{opacity:0;transform:scale(.85)}
+.sobre-abriendo .carta-asomada{animation:extraer-carta .85s .3s cubic-bezier(.2,.7,.2,1) both}
+.escena-carta .papel{animation:none;margin:0;padding:clamp(1.8rem,6vw,3rem);border-radius:8px;box-shadow:0 22px 50px #10051f45;transform-origin:top center}
+.escena-carta .papel:focus{outline:1px solid #cbb078;outline-offset:-10px}
+.escena-carta .papel::before,.escena-carta .papel::after{content:'✦  ♡  ✦';color:#9a75a9;font-size:1rem;letter-spacing:.2em}
+@keyframes extraer-carta{0%{opacity:0;transform:translateY(0)}25%{opacity:1}100%{opacity:1;transform:translateY(-38%) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.sobre-abriendo .carta-asomada{animation:none}.solapa-carta,.sobre .sello{transition:none}}
+.pista-carta{min-height:3em;margin:1.5rem auto 0;text-align:center;color:#dfc7ec;font-size:.85rem;max-width:38ch;line-height:1.6}
+.escena-carta{margin-top:5rem}
+.sobre .sello{font:500 .9rem var(--titulo);letter-spacing:.04em}
+.direccion-carta{display:flex;flex-direction:column;gap:.4rem;transition:opacity .4s}
+.destinataria-carta{font:italic 500 clamp(1.5rem,6vw,2rem)/1 var(--titulo)}
+.remitente-carta{font:400 .72rem var(--texto);letter-spacing:.09em}
+.sobre-listo .direccion-carta{opacity:.45}
+.sobre-listo .carta-asomada{box-shadow:0 0 0 1px #fff8,0 -7px 30px #ebceff40}
+.sobre-extrayendo .carta-asomada{animation:retirer-lettre .45s ease-in both}
+.escena-carta .papel{position:relative;isolation:isolate;background:linear-gradient(0deg,transparent 49.7%,#9f7c5820 50%,transparent 50.3%) 0 0/100% 560px,radial-gradient(ellipse at top left,#fffaf1,#f4e7d2);overflow:hidden}
+.rosita-papel{position:absolute;width:120px;top:12px;right:-22px;opacity:.2;rotate:25deg;pointer-events:none;z-index:-1}
+.rosita-papel svg{width:100%;margin:0}
+.secreto-carta{text-align:center;margin:1.6rem 0}
+.secreto-carta summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:54px;height:54px;margin:auto;border-radius:50%;border:1px solid #b084a766;color:#98649b;background:#d8b7e024;font-size:1.9rem;transition:background .3s,box-shadow .3s}
+.secreto-carta summary::-webkit-details-marker{display:none}
+.secreto-carta[open] summary{background:#d8b7e052;box-shadow:0 0 24px #bc8bc33b}
+.secreto-carta p{font-style:italic;color:#86598b;font-size:1.25rem}
+@keyframes retirer-lettre{from{opacity:1;transform:translateY(-38%) rotate(-2deg)}to{opacity:0;transform:translateY(-85%) rotate(0) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.sobre-abriendo .carta-asomada{opacity:1;transform:translateY(-38%) rotate(-2deg)}.sobre-extrayendo .carta-asomada{animation:none}}
+
+/* El espacio de la solapa se reserva dentro de la escena: nunca tapa el título. */
+#carta>h2{font-weight:500;color:#e8d6f1;font-size:clamp(1.9rem,6vw,2.7rem)}
+.pista-carta{margin:1rem auto 0;color:#c9b3da;font-size:.78rem;max-width:34ch;min-height:3.2em}
+.escena-carta{width:100%;max-width:540px;margin:.4rem auto 1.6rem;padding-top:clamp(110px,27vw,175px);perspective:1400px;transition:padding-top .6s ease}
+.escena-carta.carta-en-lectura{padding-top:0}
+.escena-carta .sobre{display:block;width:100%;aspect-ratio:1.55;min-height:0;margin:0;border:1px solid #e5cafa80;border-radius:7px;outline-offset:6px;background:linear-gradient(145deg,#9271aa,#b68fca 55%,#9871b4);box-shadow:0 30px 45px -16px #08031299,0 5px 15px #08031230,inset 0 1px 0 #f7e6ff88;transform-style:flat;transition:box-shadow .5s}
+.escena-carta .sobre::before{z-index:2;clip-path:polygon(0 0,50% 51%,100% 0,100% 100%,0 100%);background:linear-gradient(32deg,#bd9ad1,transparent 51%),linear-gradient(-32deg,#c3a0d8,#d6b9e5);border-radius:7px;box-shadow:inset 0 -1px 0 #64457b40}
+.escena-carta .sobre::after{z-index:3;clip-path:polygon(0 100%,0 95%,50% 43%,100% 95%,100% 100%);background:linear-gradient(170deg,#d4b6e4,#b990d0);border-radius:0 0 7px 7px;filter:drop-shadow(0 -1px 1px #63487b55)}
+.solapa-carta{inset:0 0 45%;background:linear-gradient(170deg,#d8bee8,#bc99d1);transition:transform .7s cubic-bezier(.4,0,.2,1),filter .7s,z-index 0s .32s;z-index:5;border-radius:6px 6px 0 0}
+.sobre-abriendo .solapa-carta{z-index:0;transform:rotateX(-180deg);filter:brightness(.94)}
+.escena-carta .sobre .sello{top:40%;left:calc(50% - 25px);width:50px;height:50px;z-index:6;border:3px double #e2aeca80;background:radial-gradient(circle at 34% 26%,#bb86b2,#7e508f 75%);box-shadow:0 3px 6px #45275566,inset 0 2px 2px #edc1de66;font-size:.75rem;transform:rotate(-8deg)}
+.sobre-abriendo .sello{transform:translateY(-8px) rotate(-20deg) scale(.8)}
+.escena-carta .sobre>.direccion-carta{bottom:9%;left:8%;right:8%;z-index:4;gap:.3rem;align-items:center;color:#513462;pointer-events:none}
+.destinataria-carta{font-size:clamp(1.45rem,6vw,2rem);text-shadow:0 1px 0 #efdbf64d}
+.remitente-carta{font-size:.62rem;letter-spacing:.1em;color:#624473}
+.sobre-listo .direccion-carta{opacity:1}
+.estampilla-carta{position:absolute;right:0;bottom:3px;width:31px;height:40px;padding:3px;border:1px dashed #7d588777;color:#795387;rotate:9deg;opacity:.75}
+.estampilla-carta svg{width:100%;height:100%}
+.fecha-sobre{font:400 .48rem var(--texto);letter-spacing:.14em;margin-top:.1rem;color:#785584}
+.carta-asomada{left:9%;right:9%;top:8%;height:88%;padding:1rem .7rem;gap:.5rem;border:1px solid #ebdcc6;border-radius:5px 5px 0 0;background:repeating-linear-gradient(0deg,#b2947004 0 1px,transparent 1px 4px),linear-gradient(120deg,#fffaf0,#f4e9d7);font:italic 500 clamp(1.1rem,4.5vw,1.5rem)/1.3 var(--titulo);z-index:1;box-shadow:0 -3px 14px #50326125}
+.lineas-carta{font-size:.85rem;padding-top:.5rem;width:80%;border-color:#ccb69d66}
+.sobre-listo .carta-asomada{box-shadow:0 -5px 20px #18081e22}
+.escena-carta .papel{padding:2.5rem clamp(1.4rem,5vw,3rem);border:1px solid #e7d4b7;outline:none;border-radius:5px;background:repeating-linear-gradient(0deg,#a9825103 0 1px,transparent 1px 4px),radial-gradient(ellipse at top left,#fffaf0,#f2e5d0);box-shadow:0 24px 60px #08021250,3px 3px 0 #cdbb9b}
+.escena-carta .papel p{font-size:clamp(1.15rem,4vw,1.3rem);line-height:1.85}
+.escena-carta .papel>.firma{color:#795484;font-size:1.5rem;margin:2rem 0 1rem}
+.escena-carta .papel>.enlace{font:400 .8rem var(--texto);color:#805f87;border:1px solid #b598b65c;padding:.7rem 1.2rem;border-radius:99px;text-decoration:none}
+.rosita-papel{width:110px;right:-12px;opacity:.14}
+@media(max-width:359px){.estampilla-carta{width:24px;height:32px}.remitente-carta{font-size:.55rem}}
+@media(prefers-reduced-motion:reduce){.escena-carta{transition:none}}

@@ -1,0 +1,28 @@
+:root{--lavanda:#c3a1f2;--morado:#392450;--borde:rgba(217,190,255,.24)}
+body{background:radial-gradient(ellipse at 15% 10%,#493065,transparent 52%),radial-gradient(ellipse at 90% 60%,#302349,transparent 55%),#191227;background-attachment:fixed}
+.portada{position:relative;isolation:isolate;padding:2.6rem 1.4rem 3rem;gap:1rem;overflow:hidden}
+.portada::before{content:'';position:absolute;inset:16px;border:1px solid #dabeff29;border-radius:36px;pointer-events:none;z-index:-1}
+.portada .portada-etiqueta{font:700 .68rem/1.6 var(--texto);letter-spacing:.24em;text-transform:uppercase;color:#d6b8f6;max-width:none}
+.portada-arte{width:min(310px,68vw,30vh);margin:-.8rem 0}
+.portada-arte .ilustracion{width:100%;filter:drop-shadow(0 0 35px #c39aee55)}
+.portada h1{font-weight:500;font-size:clamp(2.7rem,8vw,4.8rem);line-height:1;letter-spacing:-.025em;color:#fff3ff}
+.portada h1 em{font-weight:500;color:#d5b2f4}
+.portada .portada-dedicatoria{max-width:36ch;color:#e1cfe9;font-size:1.25rem;line-height:1.5}
+.portada .boton{background:linear-gradient(120deg,#e4cafa,#bc92e8);box-shadow:0 7px 35px #bc92e840;border:1px solid #f1ddff80;padding:.9rem 2rem}
+.portada .portada-firma{font:400 .78rem/1.5 var(--texto);color:#ccb7db;max-width:none}
+.tiempo-juntos{width:min(470px,100%);padding:1.2rem;border:1px solid #dabeff30;border-radius:24px;background:#dbc3ff0a;text-align:center;margin:1rem auto}
+.tiempo-juntos .tiempo-etiqueta{font:400 .75rem/1.5 var(--texto);color:#d5b2f4;max-width:none;letter-spacing:.1em}
+.reloj-amor{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.7rem 0}
+.reloj-amor span{font-size:.65rem;color:#d6c6e5}
+.reloj-amor strong{display:block;font:500 clamp(1.6rem,6vw,2.5rem)/1.2 var(--titulo);color:#f5e8ff;font-variant-numeric:tabular-nums}
+.tiempo-juntos .tiempo-pie{font:400 .7rem/1.6 var(--texto);color:#c8b5d7;max-width:none}
+.origen-amor,.carta-mensual{margin:2rem 0;padding:1.5rem;border:1px solid var(--borde);border-radius:24px;background:linear-gradient(140deg,#cda9ff16,#f4b8d008)}
+.origen-amor h3,.carta-mensual h3{font-size:2rem;color:#d5b2f4;margin-bottom:1rem}
+.origen-amor p,.carta-mensual p{margin:.9rem 0;line-height:1.8}
+.origen-amor blockquote{border-left:2px solid #cda9ff;padding:.7rem 1rem;margin:1rem 0;font:italic 500 1.4rem/1.5 var(--titulo)}
+.carta-mensual summary{cursor:pointer;min-height:48px;color:#e4cafa;padding:.5rem 0}
+.recuerdo-inicio{margin-top:1.3rem;border-top:1px solid var(--borde);padding-top:.8rem}
+.recuerdo-inicio summary{cursor:pointer;min-height:48px;padding:.7rem .3rem;color:#e4cafa;font-weight:700}
+.recuerdo-inicio img{display:block;width:100%;max-width:450px;height:auto;margin:1rem auto;border-radius:16px;border:1px solid #d5b2f440}
+.recuerdo-inicio .recuerdo-inicio-pie{font:italic 500 1.25rem/1.5 var(--titulo);color:var(--rosa);text-align:center}
+@media(max-width:359px){.portada{padding:2rem 1.2rem}.reloj-amor{gap:.2rem}}

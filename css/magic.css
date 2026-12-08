@@ -1,0 +1,17 @@
+.constelacion{isolation:isolate}
+.trazo-constelacion{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s;color:#e4cafa;filter:drop-shadow(0 0 5px #d3a5ff)}
+.trazo-constelacion svg{width:100%;height:100%}
+.cielo-encendido .trazo-constelacion{opacity:.75}
+.estrella{display:grid;place-items:center;isolation:isolate;transition:filter .6s,scale .6s}
+.estrella svg{width:34px;height:34px;overflow:visible;fill:#796289;stroke:#c8a98c;stroke-width:1.3;transition:fill .6s,stroke .6s,filter .6s}
+.estrella::before{content:'';position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,#ffe4a66b,transparent 70%);opacity:0;transition:opacity .6s;z-index:-1;pointer-events:none}
+.estrella.encendida svg{fill:#ffe6ab;stroke:#fff8df;filter:drop-shadow(0 0 6px #ffe2a8) drop-shadow(0 0 18px #eac8ff)}
+.estrella.encendida::before{opacity:1}
+.estrella.encendida{scale:1.12}
+.rosa-central{transition:filter 1s}
+.rosa-central.rosa-despierta{filter:drop-shadow(0 0 15px #f4b8d0aa) drop-shadow(0 0 28px #bd8aff70)}
+.rosa-central::after{content:'♡';position:absolute;top:12%;right:14%;font-size:2rem;color:#f4d0ec;opacity:0;transition:opacity .8s;pointer-events:none}
+.rosa-central.rosa-despierta::after{opacity:1}
+@keyframes toque-magico{0%{scale:1}45%{scale:1.17}100%{scale:1}}
+.toque-magico{animation:toque-magico .6s ease}
+@media(prefers-reduced-motion:reduce){.petalo.petalo-quieto{display:block;animation:none;transform:rotate(-25deg)}.toque-magico{animation:none}}

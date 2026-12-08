@@ -1,0 +1,47 @@
+#app{position:relative;isolation:isolate}
+#app::before{content:'';position:fixed;inset:12px;border:1px solid #b878eb55;border-radius:30px;box-shadow:inset 0 0 35px #a45ed908;pointer-events:none;z-index:-1}
+main{max-width:720px;padding-top:5.7rem;padding-bottom:calc(8rem + env(safe-area-inset-bottom))}
+.vista>h2{font-weight:500;color:#f3e3fa;font-size:clamp(2rem,7vw,3rem);line-height:1.12}
+#t-universo em{display:block;font-weight:500;font-size:1.25em;color:#e5b2ed;margin-top:.25rem}
+.constelacion{width:min(350px,85vw);margin:.6rem auto 0;aspect-ratio:1}
+.rosa-central{inset:-5% 5% 0;display:flex;align-items:center;justify-content:center}
+.rosa-central .rosa-cristal{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 0 14px #d086f825)}
+.rosa-central::after{content:'♡';top:26%;right:25%;font-size:1.5rem}
+.rosa-central.rosa-despierta{filter:drop-shadow(0 0 18px #e7a6ef80) drop-shadow(0 0 35px #ab68ef70)}
+.estrella{z-index:2}
+.e1{top:7%;left:0}.e2{top:23%;right:0}.e3{bottom:11%;left:0}
+.estrella svg{width:25px;height:25px}
+.susurro{display:flex;align-items:center;justify-content:center;min-height:64px;margin:.2rem auto 1.7rem;padding:.75rem 1rem;border:1px solid #d6a8f167;border-radius:24px;background:linear-gradient(125deg,#be81e62b,#33184166);box-shadow:inset 0 1px 0 #e7c2fc25,0 6px 25px #0d061b30;font-size:1.2rem;color:#f2d6ec}
+.origen-amor,.carta-mensual,.dedicatoria,.tarjeta,.sorpresa,.refugio-carta{position:relative;border-color:#ca90e95c;background:radial-gradient(ellipse at top right,#d18cf51a,transparent 70%),linear-gradient(135deg,#45235b70,#251437bb);box-shadow:inset 0 1px 0 #ebc7ff2e,0 12px 30px #10051b22}
+.origen-amor{border-radius:28px;padding:clamp(1.3rem,5vw,2rem);margin:1.5rem 0}
+.origen-amor::before,.sorpresa::before{content:'';position:absolute;top:-1px;left:10%;width:30%;height:1px;background:linear-gradient(90deg,transparent,#f1ccff,transparent);box-shadow:0 0 10px #e2a1ff}
+.origen-amor h3{color:#f1daf4;font-size:clamp(1.85rem,6vw,2.5rem);line-height:1.13;margin-bottom:1.3rem}
+.origen-amor blockquote{border:1px solid #d7a0ed65;background:linear-gradient(130deg,#a15ec13b,#bb77d21a);border-radius:18px;padding:1.1rem;color:#ffe6f5;text-align:center;line-height:1.5;font-size:1.5rem}
+.origen-amor p{font-size:.98rem;color:#e8daef;line-height:1.85}
+.recuerdo-inicio summary{color:#e9c3f5}
+.planetas{gap:.9rem;margin-top:1.5rem}
+.planetas a{border-radius:22px;border-color:#c595e74d;background:linear-gradient(125deg,#57326773,#28163a9c);box-shadow:inset 0 1px 0 #f0d0ff20,0 7px 20px #12061e25;transition:background .3s,transform .3s}
+.planetas a:hover{transform:translateY(-2px);background:linear-gradient(125deg,#75478b85,#342044bb)}
+.planetas i{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:radial-gradient(circle at 30% 20%,#d498e84d,#7a429b33);border:1px solid #dba5f157;box-shadow:inset 0 1px 0 #f5d8ff33,0 0 20px #bd71e716;color:#e9c2fb}
+.planetas i svg{width:27px;height:27px}
+.planetas b{color:#f2dcf8;font-size:1.45rem}
+.planetas small{font-size:.8rem;color:#d4bfdc}
+.menu{width:min(580px,calc(100% - 24px));border-radius:27px;padding:.4rem;background:linear-gradient(125deg,#522762ed,#261336f5);border-color:#db9cf887;box-shadow:inset 0 1px 0 #f0d0ff55,0 10px 30px #0d051f88;backdrop-filter:blur(16px)}
+.menu::before{background:linear-gradient(transparent,#1b102c 80%)}
+.menu a{opacity:.86;gap:4px;min-height:58px;border-radius:21px;font-size:.7rem}
+.menu span{display:flex;align-items:center;justify-content:center;height:27px;color:#e5bbf2}
+.menu svg{width:25px;height:25px}
+.menu a[aria-current="page"]{background:linear-gradient(140deg,#d2a0f56e,#9e53cb75);border:1px solid #e5b8ff8c;box-shadow:inset 0 1px 5px #f1d5ff44,0 0 14px #bc75ee33;color:#fff1ff}
+.menu a[aria-current="page"] span{color:#ffe6ff;filter:drop-shadow(0 0 5px #e1a9ff)}
+.musica-boton{min-width:64px;gap:8px;background:linear-gradient(130deg,#6b397bde,#38204de8);border-color:#d8a0f175;box-shadow:inset 0 1px 0 #edccff44,0 0 16px #b46fdd22}
+.musica-boton::before{content:none}
+.musica-nota{width:23px;height:23px;color:#edb9f0}
+.musica-panel{background:linear-gradient(145deg,#452557,#281636);border-color:#d5a1ed70}
+.musica-titulo{color:#ebc9f8;font:500 1.25rem var(--titulo);margin-bottom:.5rem}
+.musica-posicion{font-size:.7rem;color:#c7aed5;margin-top:.8rem}
+.play{background:linear-gradient(130deg,#ecc4fa,#b785da);box-shadow:0 0 16px #b67ee42b}
+.refugio-carta[open]{background:linear-gradient(140deg,#71408055,#3b1b4c99)}
+.creditos-amor{border-color:#c88ce933}
+#visor .tarjeta{background:#eadff1;color:#49344f;border-color:#bda3cc}
+@media(max-width:359px){main{padding-left:1.1rem;padding-right:1.1rem}.menu{width:calc(100% - 16px)}.menu a{font-size:.63rem}.constelacion{width:95%}}
+@media(prefers-reduced-motion:reduce){.planetas a{transition:none}.planetas a:hover{transform:none}}
