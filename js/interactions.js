@@ -124,7 +124,14 @@ function iniciarDetalles() {
   const estampilla = crear('span', 'estampilla-carta');
   estampilla.setAttribute('aria-hidden', 'true');
   estampilla.innerHTML = '<svg viewBox="0 0 32 40" fill="none"><path d="M16 32V18m0 8c-7 0-9-5-9-5 6-1 9 5 9 5Zm0-4c7 0 9-5 9-5-6-1-9 5-9 5Z" stroke="currentColor" stroke-width="1.2"/><path d="M16 19c-13-1-12-13-5-13 1-6 12-6 13 1 7 4 2 13-8 12Z" stroke="currentColor" stroke-width="1.2"/><path d="M12 10c0-5 10-5 10 0s-8 6-7 1c1-2 4-2 4 0" stroke="currentColor" stroke-width="1.2"/></svg>';
-  sobre.querySelector('.sello').textContent = 'L ♡ L';
+  const sello = sobre.querySelector('.sello');
+  sello.replaceChildren();
+  sello.setAttribute('aria-hidden', 'true');
+  const cera = '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><radialGradient id="cera-lyly-ID" cx=".3" cy=".2"><stop stop-color="#e6acd0"/><stop offset=".55" stop-color="#b877ac"/><stop offset="1" stop-color="#754582"/></radialGradient></defs><path d="M50 89C39 79 6 59 6 32C6 8 35 1 50 23C65 1 94 8 94 32C94 59 61 79 50 89Z" fill="url(#cera-lyly-ID)" stroke="#f0c6dd" stroke-width="2"/><path d="M50 81C35 68 14 53 14 33C14 16 36 11 50 33C64 11 86 16 86 33C86 53 65 68 50 81Z" stroke="#f9d8d1" stroke-opacity=".65"/><path d="M49 51V39m0 9q-12-1-14-9 11-1 14 9m0-4q12-1 14-9-11-1-14 9" stroke="#f9dcc1" stroke-width="1.5"/><path d="M49 40C30 38 31 23 41 25C43 16 59 18 59 27C71 31 61 42 49 40Z" fill="#eac2d9" stroke="#fff0dd" stroke-width="1.2"/><path d="M41 29q9-9 15 0t-10 6q-5-6 5-6" stroke="#a66d9f" stroke-width="1.6"/><text x="50" y="70" fill="#ffe9d4" text-anchor="middle" font-family="Georgia,serif" font-size="23" font-style="italic">L</text></svg>';
+  ['izquierda', 'derecha'].forEach((lado,i) => {
+    const mitad = crear('span', 'sello-mitad sello-' + lado);
+    mitad.innerHTML = cera.replaceAll('ID', String(i)); sello.append(mitad);
+  });
   const direccion = sobre.lastElementChild;
   direccion.className = 'direccion-carta';
   direccion.replaceChildren(crear('span', 'destinataria-carta', 'Para mi Lyly'), crear('span', 'remitente-carta', 'De tu simple mortal'));
@@ -143,12 +150,43 @@ function iniciarDetalles() {
   let selloAbierto = false;
   let cartaEnMovimiento = false;
   const esperar = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const desplegarPapel = async () => {
+    const viaje = crear('div', 'papel-desplegable');
+    viaje.setAttribute('aria-hidden', 'true');
+    const arriba = crear('span', 'pliegue-carta pliegue-superior');
+    const centro = crear('span', 'pliegue-carta pliegue-central');
+    const abajo = crear('span', 'pliegue-carta pliegue-inferior');
+    arriba.append(crear('span', 'renglones-pliegue', ''));
+    centro.append(crear('span', 'saludo-pliegue', carta.saludo), crear('span', 'firma-pliegue', 'De tu simple mortal, para ti.'));
+    abajo.append(crear('span', 'renglones-pliegue', ''), crear('span', 'flor-pliegue', '❧'));
+    viaje.append(arriba,centro,abajo); escena.append(viaje);
+    const animaciones = [];
+    const animar = async (el, pasos, opciones) => {
+      const a = el.animate(pasos, {...opciones,fill:'forwards'}); animaciones.push(a);
+      await a.finished.catch(() => {});
+    };
+    try {
+      // El papel sigue plegado mientras se acomoda fuera del sobre.
+      await animar(viaje,[
+        {opacity:0,transform:'translateY(45px) rotate(-3deg) scale(.88)'},
+        {opacity:1,transform:'translateY(0) rotate(0deg) scale(1)'}
+      ],{duration:550,easing:'cubic-bezier(.2,.8,.2,1)'});
+      // Primero se abre el tercio superior; el inferior lo sigue con una pequeña pausa.
+      await Promise.all([
+        animar(arriba,[{transform:'rotateX(-178deg)',filter:'brightness(.86)'},{transform:'rotateX(0deg)',filter:'brightness(1)'}],{duration:850,easing:'cubic-bezier(.3,.6,.2,1)'}),
+        animar(abajo,[{transform:'rotateX(178deg)',filter:'brightness(.86)'},{transform:'rotateX(0deg)',filter:'brightness(1)'}],{duration:900,delay:230,easing:'cubic-bezier(.3,.6,.2,1)'})
+      ]);
+      await animar(viaje,[{opacity:1},{opacity:0}],{duration:180});
+    } finally { animaciones.forEach(a => a.cancel()); viaje.remove(); }
+  };
   const alternar = async (abrir) => {
     if (cartaEnMovimiento) return;
     cartaEnMovimiento = true;
     try {
       if (abrir) {
         if (!selloAbierto) {
+          sobre.classList.add('sello-rompiendo');
+          if (!sinMovimiento.matches) await esperar(460);
           sobre.classList.add('sobre-abriendo');
           if (!sinMovimiento.matches) await esperar(850);
           selloAbierto = true;
@@ -160,15 +198,18 @@ function iniciarDetalles() {
         sobre.setAttribute('aria-expanded', 'true');
         sobre.classList.add('sobre-extrayendo');
         pista.textContent = 'Unas palabras de tu simple mortal, para leer a tu ritmo.';
-        if (!sinMovimiento.matches) await esperar(450);
-        sobre.hidden = true; papel.hidden = false;
+          if (!sinMovimiento.matches) await esperar(700);
+          sobre.hidden = true;
         escena.classList.add('carta-en-lectura');
+          escena.classList.add('carta-desplegando');
+          if (!sinMovimiento.matches && papel.animate) await desplegarPapel();
+          escena.classList.remove('carta-desplegando');
+          papel.hidden = false;
         if (!sinMovimiento.matches && papel.animate) {
           await papel.animate([
-            { opacity: 0, transform: 'perspective(1600px) translateY(25px) rotateX(-7deg) scale(.96)', offset: 0 },
-            { opacity: 1, transform: 'perspective(1600px) translateY(5px) rotateX(-2deg) scale(.99)', offset: .55 },
-            { opacity: 1, transform: 'perspective(1600px) translateY(0) rotateX(0) scale(1)', offset: 1 }
-          ], {duration:950,easing:'cubic-bezier(.16,1,.3,1)'}).finished.catch(() => {});
+              { opacity: 0, transform: 'translateY(8px)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ], {duration:420,easing:'ease-out'}).finished.catch(() => {});
         }
         if (!$('#carta').hidden) papel.focus({preventScroll:true});
       } else {
@@ -179,7 +220,7 @@ function iniciarDetalles() {
         ], {duration:480,easing:'ease-in'}).finished.catch(() => {});
         papel.hidden = true; sobre.hidden = false;
         escena.classList.remove('carta-en-lectura');
-        sobre.classList.remove('sobre-abriendo', 'sobre-listo', 'sobre-extrayendo'); sobre.setAttribute('aria-expanded', 'false');
+        sobre.classList.remove('sobre-abriendo', 'sobre-listo', 'sobre-extrayendo', 'sello-rompiendo'); sobre.setAttribute('aria-expanded', 'false');
         selloAbierto = false; secreto.open = false;
         sobre.setAttribute('aria-label', 'Abrir el sello de la carta para Lyly');
         pista.textContent = 'Tu carta está guardada. Puedes volver a abrirla cuando quieras.';

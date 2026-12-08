@@ -13,6 +13,32 @@ window.MEDIA = {
   "volumenMusica": 0.22,
   "recuerdos": [
     {
+      "archivo": "assets/images/recuerdos/WhatsApp Image 2026-12-08 at 5.39.10 PM (2).jpeg",
+      "leyenda": "Fuimos al cine, pero mi parte favorita fue caminar de tu mano.",
+      "forma": "vertical",
+      "audio": ""
+    },
+    {
+      "archivo": "assets/images/recuerdos/WhatsApp Image 2026-12-08 at 5.39.11 PM.jpeg",
+      "leyenda": "Tú y yo, cerquita. Uno de esos instantes sencillos que quiero guardar para siempre.",
+      "forma": "vertical",
+      "audio": ""
+    },
+    {
+      "archivo": "assets/images/recuerdos/WhatsApp Image 2026-12-08 at 5.39.10 PM.jpeg",
+      "leyenda": "Tus ojitos y los míos en una foto. Y yo, otra vez, perdido en los tuyos, mi Lyly.",
+      "forma": "horizontal",
+      "giro": -90,
+      "audio": ""
+    },
+    {
+      "archivo": "assets/images/recuerdos/WhatsApp Image 2026-12-08 at 5.39.10 PM (1).jpeg",
+      "leyenda": "Me encantan nuestras ocurrencias. Contigo hasta una foto inesperada se vuelve mi favorita.",
+      "forma": "horizontal",
+      "giro": -90,
+      "audio": ""
+    },
+    {
       "archivo": "assets/images/recuerdos/WhatsApp Image 2026-12-06 at 3.11.12 AM (1).jpeg",
       "leyenda": "Tu promoción: tú tan hermosa y yo tan afortunado de acompañarte.",
       "forma": "horizontal",

@@ -165,7 +165,7 @@ const Libro = (() => {
       const p = paginas[destino], prosa = crear("div", "prosa");
       prosa.append(...parrafos(p.texto));
       hoja.append(crear("p", "num", (p.numero || 'Epílogo') + (p.primera ? '' : ' · continuación')), crear("h3", "", p.titulo));
-      if (p.primera) hoja.append(dibujo(p));
+      hoja.append(dibujo(p));
       hoja.append(prosa, crear('p', 'folio', `— ${destino + 1} —`));
       if (p.esEpilogo) {
         if (p.dedicatoria) hoja.append(crear("p", "libro-dedicatoria", p.dedicatoria));

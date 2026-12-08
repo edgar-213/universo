@@ -1,0 +1,16 @@
+.abejitas-libro{position:absolute;inset:0;z-index:25;pointer-events:none;user-select:none;overflow:visible}
+.abejitas-libro[hidden]{display:none!important}
+.abeja-ruta{position:absolute;top:0;left:0;width:var(--tamano-abeja,28px);height:var(--tamano-abeja,28px);will-change:transform}
+.abeja-cuerpo{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px #49325026);transition:translate .55s ease,opacity .55s ease}
+.abeja-cuerpo svg{width:100%;height:100%;overflow:visible}
+.abeja-alas{transform-box:fill-box;transform-origin:center 80%;animation:alitas-abeja .16s ease-in-out infinite alternate}
+.abejas-apartadas .abeja-cuerpo{translate:0 -24px;opacity:0}
+.abejas-en-pausa .abeja-ruta,.abejas-en-pausa .abeja-alas{animation-play-state:paused}
+@keyframes alitas-abeja{from{transform:scaleY(.7) rotate(-5deg)}to{transform:scaleY(1) rotate(5deg)}}
+.rosa-crece{transform-box:fill-box;transform-origin:center bottom;animation:rosa-nace 1.3s cubic-bezier(.2,.7,.2,1) both}
+.rosa-florece{transform-box:fill-box;transform-origin:center 75%;animation:rosa-abre 1.5s .65s cubic-bezier(.2,.7,.2,1) both}
+.moviendo-cubierta .rosa-crece,.moviendo-cubierta .rosa-florece{animation-play-state:paused}
+@keyframes rosa-nace{from{transform:scaleY(.08);opacity:0}to{transform:scaleY(1);opacity:1}}
+@keyframes rosa-abre{from{transform:scale(.25,.65) rotate(-12deg)}to{transform:scale(1) rotate(0deg)}}
+@media(max-width:599px){.abeja-ruta:nth-child(n+5){display:none}.abeja-ruta{width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){.abeja-ruta:nth-child(n+3){display:none}.abeja-ruta,.abeja-alas,.rosa-crece,.rosa-florece{animation:none;will-change:auto}.abeja-cuerpo{transition:none}.abejas-apartadas .abeja-cuerpo{translate:0 0}}

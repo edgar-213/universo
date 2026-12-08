@@ -1,7 +1,7 @@
 /* LA CARTA — deja una línea en blanco entre párrafos. */
 window.CARTA = {
   saludo: "Mi Lyly, mi rosa:",
-  texto: `Para mí eres la niña más bonita del mundo mundial. Me encantan tus ojitos, tu sonrisa y esa forma tan tuya de llenar de significado los pequeños momentos. Me siento muy afortunado de tenerte en mi vida y de poder quererte.
+  texto: `Sabes, para mí eres la niña más bonita del mundo mundial. Me encantan tus ojitos, tu sonrisa y esa forma tan tuya de llenar de significado los pequeños momentos. Me siento muy afortunado de tenerte en mi vida y de poder quererte.
 
 También sé que te hice daño, y lo siento. No quiero esconderlo detrás de este regalo ni pedirte que lo olvides porque te escribo algo bonito. Quiero escucharte, hacerme responsable y demostrarte con mis acciones que puedo tratarte con el respeto y el cuidado que mereces. Tu tiempo, tus sentimientos y tus límites importan.
 
