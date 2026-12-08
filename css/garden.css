@@ -1,0 +1,26 @@
+#descanso .jardin-lyly{padding:clamp(1.1rem,4vw,2rem);background:radial-gradient(ellipse at top right,#b38cce18,transparent 70%),#21152f60}
+.jardin-escena{position:relative;margin:1.5rem -.3rem 1.2rem;border:1px solid #d5b2e82b;border-radius:90px 90px 22px 22px;overflow:hidden;background:radial-gradient(ellipse at 50% 105%,#ae84c34a,transparent 60%),linear-gradient(#1d142d,#352348)}
+.jardin-cielo{height:80px;padding:.7rem 1rem 0;pointer-events:none}
+.jardin-cielo svg{display:block;width:100%;height:100%}
+.jardin-escena .semillas{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem .2rem;margin:0;padding:.4rem .7rem 1rem;border:0;background:repeating-linear-gradient(0deg,transparent 0 190px,#ba91c817 190px 191px)}
+.jardin-escena .semilla{position:relative;padding:.3rem .2rem;border:1px solid transparent;border-radius:40px 40px 15px 15px;background:none;transition:background .3s,border-color .3s}
+.jardin-escena .semilla:hover{background:#d5afee09}
+.jardin-escena .semilla:focus-visible{outline:2px solid #edd0ff;outline-offset:-2px}
+.jardin-escena .semilla[aria-pressed=true]{border-color:#e2b7ef60;background:radial-gradient(ellipse at 50% 45%,#c891d925,transparent 75%)}
+.jardin-escena .semilla svg{max-height:155px}
+.jardin-escena .semilla>span{font:500 .7rem/1.5 var(--texto);margin:.2rem 0;min-height:3em;color:#e5ceeb}
+.jardin-escena .tierra{fill:#cca8dc24}
+.jardin-escena .flor-crece{transform-origin:55px 138px;transition:transform 1.25s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.corola-rosa{transform-box:fill-box;transform-origin:center 80%;transform:scale(.25);transition:transform 1.2s .3s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 7px #deaffd25)}
+.florecida .corola-rosa{transform:scale(1)}
+.brote-jardin{opacity:1;transition:opacity .45s}
+.florecida .brote-jardin{opacity:0}
+.jardin-dedicatoria{position:relative;margin-top:1.5rem;padding:1.4rem;border:1px solid #d9b5e339;border-radius:5px 23px 23px 23px;background:linear-gradient(130deg,#d9baec13,#ffffff03)}
+.jardin-dedicatoria-etiqueta{font:600 .61rem/1.6 var(--texto);text-transform:uppercase;letter-spacing:.16em;color:#c9a4da;margin-bottom:.8rem}
+.jardin-dedicatoria .jardin-mensaje{min-height:5.5em;font:italic 500 clamp(1.25rem,4vw,1.5rem)/1.65 var(--titulo);margin:0;color:#f5e2f0}
+.jardin-firma{font:italic 1.05rem/1.5 var(--titulo);color:#c9a8d5;margin-top:1rem;text-align:right}
+.jardin-progreso{height:5px;border-radius:99px;background:#ddbaeb17;margin-top:1.5rem;overflow:hidden}
+.jardin-progreso-relleno{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a67cc3,#ebc7ec);transition:width .7s ease}
+.jardin-cuenta{text-align:center;line-height:1.7}
+.jardin-completo{border-color:#e4b7eb70;box-shadow:inset 0 -20px 55px #c894d21a}
+@media(prefers-reduced-motion:reduce){.jardin-escena .flor-crece,.corola-rosa,.brote-jardin,.jardin-progreso-relleno,.jardin-escena .semilla{transition:none}}
