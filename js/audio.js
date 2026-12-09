@@ -5,12 +5,14 @@ const Sonido = (() => {
   const musica = new Audio();
   const canciones = (M.playlist?.length ? M.playlist : [{archivo:M.musica,titulo:M.tituloMusica}]).filter(c => c.archivo);
   let pista = 0, ganancia = 0;
+  let ambienteFinal = 1;
   let disponible = canciones.length > 0, voz = null, iniciada = false;
   let volumen = M.volumenMusica;
   try { const v = localStorage.getItem("rosa-volumen"); if (v !== null && Number.isFinite(Number(v))) volumen = Math.min(1, Math.max(0, Number(v))); } catch {}
   if (disponible) { musica.src = canciones[0].archivo; musica.loop = false; musica.preload = "auto"; }
 
-  const nivel = () => { musica.volume = Math.min(1, Math.max(0, volumen * (voz ? .2 : 1) * ganancia)); };
+  const nivel = () => { musica.volume = Math.min(1, Math.max(0, volumen * ambienteFinal * (voz ? .2 : 1) * ganancia)); };
+  const ambientarFinal = activo => { ambienteFinal = activo ? .55 : 1; nivel(); };
   const suavizar = () => {
     const restante = musica.duration - musica.currentTime;
     ganancia = Math.min(1, musica.currentTime / 1.8, Number.isFinite(restante) ? Math.max(0, restante / 1.5) : 1);
@@ -137,5 +139,5 @@ const Sonido = (() => {
     Tocadiscos.iniciar(musica,canciones,i=>{if(i===pista)tocarMusica();else cambiarCancion(i-pista);});
     pintar();
   }
-  return { iniciar, comenzar, callarVoz, crearTarjeta };
+  return { iniciar, comenzar, callarVoz, crearTarjeta, ambientarFinal };
 })();

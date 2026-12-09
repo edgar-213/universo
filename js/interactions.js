@@ -237,6 +237,10 @@ function iniciarDetalles() {
   };
   sobre.addEventListener("click", () => alternar(true));
   cerrar.addEventListener("click", () => alternar(false));
+  papel.addEventListener('guardar-para-final', async () => {
+    if(cartaEnMovimiento)return;
+    await alternar(false);location.hash='despedida';
+  });
 
   /* Rincón */
   window.MENSAJES.descanso.forEach((mensaje) => {

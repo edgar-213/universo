@@ -6,7 +6,8 @@
   function navegar(enfocar = true) {
     const id = location.hash.slice(1);
     const destino = vistas.find((v) => v.id === id) || vistas[0];
-    if (!$("#voz").hidden && destino.id !== "voz") Sonido.callarVoz();
+    if (vistas.find(v=>!v.hidden)?.id !== destino.id) Sonido.callarVoz();
+    Sonido.ambientarFinal(destino.id === 'despedida');
     Galeria.cerrar();
     vistas.forEach((v) => (v.hidden = v !== destino));
     document.querySelectorAll(".menu a").forEach((a) => a.hash === "#" + destino.id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -29,6 +30,7 @@
 
   function volverAPortada() {
     abierto = false; Sonido.callarVoz();
+    Sonido.ambientarFinal(false);
     history.replaceState(null, "", location.pathname + location.search);
     $("#app").hidden = true;
     $("#portada").hidden = false; $("#portada").classList.remove("saliendo");
