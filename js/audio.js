@@ -35,6 +35,7 @@ const Sonido = (() => {
     $("#musica-estado").textContent = !disponible ? "La canción aún no ha llegado a este universo."
       : !sonando ? "Música en pausa" : musica.muted ? "Música silenciada" : "♪ Sonando";
     ["#musica-play", "#musica-mute", "#musica-volumen"].forEach((s) => ($(s).disabled = !disponible));
+    Tocadiscos.sincronizar(musica,pista);
   }
   const tocarMusica = () => { if (disponible) { nivel(); musica.play().catch(pintar); } };
 
@@ -133,6 +134,7 @@ const Sonido = (() => {
     musica.addEventListener('ended', () => cambiarCancion(1));
     musica.addEventListener("error", () => { disponible = false; pintar(); });
     M.audios.forEach((a) => $("#audios").append(crearTarjeta(a)));
+    Tocadiscos.iniciar(musica,canciones,i=>{if(i===pista)tocarMusica();else cambiarCancion(i-pista);});
     pintar();
   }
   return { iniciar, comenzar, callarVoz, crearTarjeta };
