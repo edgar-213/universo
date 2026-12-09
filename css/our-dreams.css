@@ -4,6 +4,24 @@
 .espacio-salir{display:block;margin:8px auto 0;padding:8px 12px;min-height:40px;border:0;background:transparent;color:#c6a8d7;font:400 12px var(--texto);cursor:pointer}
 .espacio-acceso [hidden]{display:none!important}
 .sueno-cumplido:disabled{opacity:.5;cursor:default}
+.ideas-nuestras{text-align:left;border-top:1px solid #cfa6e438;padding-top:22px;margin-top:24px}
+.ideas-nuestras h4{font:500 26px/1.3 var(--titulo);color:#efd4f3;margin:0 0 12px;text-wrap:balance}
+.ideas-nuestras>p{font:400 13px/1.8 var(--texto);color:#d7c6e2}
+.idea-formulario{margin:16px 0;padding:16px;border:1px solid #c89cdd4f;border-radius:18px;background:#b485ca0c}
+.idea-formulario[hidden]{display:none!important}
+.idea-formulario label{display:block;font:500 12px/1.6 var(--texto);color:#dfc9e8;margin:12px 0 6px}
+.idea-formulario input,.idea-formulario textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;min-height:44px;padding:11px;border:1px solid #cba4df66;border-radius:12px;background:#170f25;color:#f2e3f6;font:400 16px/1.6 var(--texto);color-scheme:dark;resize:vertical}
+.idea-formulario input::placeholder,.idea-formulario textarea::placeholder{color:#a58db4;opacity:1}
+.idea-formulario :focus-visible{outline:2px solid #e5bdf4;outline-offset:2px}
+.idea-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.idea-acciones .espacio-salir{margin:0}
+.ideas-nuestras .ideas-estado{font:400 11px/1.7 var(--texto);color:#c8acd8;margin:12px 0}
+.ideas-lista{display:grid;gap:12px;margin-top:14px}
+.idea-compartida{padding:17px;border:1px solid #c39edb45;border-radius:18px;background:linear-gradient(145deg,#9968b31c,#23162e);overflow-wrap:anywhere}
+.idea-compartida h5{font:500 25px/1.25 var(--titulo);color:#f0daf5;margin:8px 0}
+.idea-autoria,.idea-fecha{font:400 10px/1.6 var(--texto);color:#c6a6d5;margin:0}
+.idea-texto{font:400 13px/1.8 var(--texto);color:#e4d5ec;white-space:pre-wrap;margin:10px 0}
+.idea-vivida{border-color:#dab4e285;background:#ac7fc626}
 .suenos-etiqueta{font:500 10px/1.6 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:#d1acd9;margin:0 0 .6rem}
 .suenos-compartidos h3{font:500 clamp(28px,7vw,38px)/1.2 var(--titulo);color:#efd4f4;margin:0 0 .7rem}
 .suenos-intro{font:400 14px/1.8 var(--texto);color:#d6c6e2;max-width:44ch;margin:0 auto 1.2rem}
