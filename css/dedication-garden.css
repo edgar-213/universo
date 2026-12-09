@@ -1,0 +1,32 @@
+.jardin-recuerdos{max-width:680px;margin-inline:auto}
+.jardin-recuerdos-intro{font:italic 1.25rem/1.5 var(--titulo);color:#d7b9e4;text-align:center;max-width:30ch;margin:.2rem auto 1rem}
+.dedicatorias-escena{position:relative;isolation:isolate;border:1px solid #cfa4e44d;border-radius:25px;overflow:hidden;background:#21162f;box-shadow:0 16px 45px #10091e35}
+.jardin-recuerdos .dedicatorias{position:relative;display:block;height:min(640px,72svh);min-height:340px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:#9e75af #241832;margin:0;overscroll-behavior-y:contain}
+.jardin-recuerdos .dedicatoria{height:100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;margin:0;padding:0;border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 85% 10%,#b87bc622,transparent 65%),#241832}
+.dedicatoria-lectura{flex:1;min-height:0;overflow-y:auto;padding:1.2rem 1.4rem .4rem;scrollbar-width:thin;scrollbar-color:#9e75af transparent;overscroll-behavior-y:contain}
+.jardin-recuerdos .dedicatoria-etiqueta{font-size:.58rem;letter-spacing:.12em;margin:0 0 .45rem}
+.jardin-recuerdos .dedicatoria h3{font-size:clamp(1.5rem,5vw,2rem);margin:0 0 .8rem;line-height:1.15}
+.jardin-recuerdos .dedicatoria img{height:clamp(130px,24svh,210px);max-height:210px;width:100%;object-fit:contain;margin:.7rem auto;border-radius:12px}
+.jardin-recuerdos .dedicatoria-marco{height:clamp(130px,24svh,210px);aspect-ratio:auto;margin:.7rem auto}
+.jardin-recuerdos .dedicatoria-marco img{position:absolute;width:56.25%;height:177.7778%;max-height:none;margin:0}
+.jardin-recuerdos .dedicatoria p:not(.dedicatoria-etiqueta){font:400 15px/1.8 var(--texto);color:#eadfee;margin:.7rem 0}
+.recuerdo-rosa{height:80px;flex:none;position:relative;text-align:right;padding:0 20px;background:linear-gradient(transparent,#38234355);pointer-events:none}
+.recuerdo-rosa svg{width:68px;height:90px;position:relative;top:-9px;overflow:visible}
+.recuerdo-leer{position:absolute;left:1rem;bottom:1.2rem;max-width:65%;text-align:left;font:400 10px/1.6 var(--texto);color:#c4a9d1}
+.recuerdo-rosa .tierra{fill:#b992c826}.recuerdo-rosa .brote-jardin{display:none}
+.recuerdo-rosa .flor-crece{transform:scaleY(.1);transform-origin:55px 137px;opacity:0}
+.recuerdo-rosa .corola{transform:scale(.15,.5);transform-origin:55px 60px}
+.recuerdo-florecido .flor-crece{animation:recuerdo-tallo 1.3s ease-out forwards}
+.recuerdo-florecido .corola{animation:recuerdo-petalos 1.5s .6s ease-out forwards}
+.recuerdos-abejas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.recuerdos-abejas[hidden]{display:none}
+.recuerdo-abeja{position:absolute;left:0;top:0;width:24px;height:24px;filter:drop-shadow(0 2px 3px #150d2330)}
+.recuerdo-abeja svg{width:100%;height:100%}
+.dedicatorias-pasos{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.8rem 0 1.2rem;color:#d1b6df;font-size:.7rem}
+.dedicatorias-pasos button{font:inherit;min-height:42px;padding:.5rem .8rem;border:1px solid #c9a3dc55;border-radius:20px;background:#ac7dc51a;color:#efdaf7;cursor:pointer}
+.dedicatorias-pasos button:disabled{opacity:.35;cursor:default}
+.dedicatoria-lectura:focus-visible,.dedicatorias:focus-visible,.dedicatorias-pasos button:focus-visible{outline:2px solid #e3bdf4;outline-offset:-3px}
+@keyframes recuerdo-tallo{to{transform:scaleY(1);opacity:1}}
+@keyframes recuerdo-petalos{to{transform:scale(1)}}
+@media(max-width:440px){.dedicatoria-lectura{padding:1rem 1rem .3rem}.jardin-recuerdos .dedicatoria p:not(.dedicatoria-etiqueta){font-size:14px;line-height:1.75}.jardin-recuerdos .dedicatorias{height:min(570px,69svh)}.recuerdo-rosa{height:65px}.recuerdo-rosa svg{height:76px;width:56px}.recuerdo-abeja{width:20px;height:20px}.jardin-recuerdos-intro{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){.recuerdo-florecido .flor-crece,.recuerdo-florecido .corola{animation:none;transform:none;opacity:1}}
