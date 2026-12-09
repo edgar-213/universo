@@ -166,20 +166,20 @@ window.MEDIA = {
   },
   "playlist": [
     {
-      "archivo": "assets/audio/until-i-found-you-x-perfect.mp3",
-      "titulo": "Until I Found You × Perfect"
+      "archivo": "assets/audio/photograph.mp3",
+      "titulo": "Photograph · Ed Sheeran"
     },
     {
-      "archivo": "assets/audio/dandelions.mp3",
-      "titulo": "Dandelions · Ruth B."
+      "archivo": "assets/audio/until-i-found-you-x-perfect.mp3",
+      "titulo": "Until I Found You × Perfect"
     },
     {
       "archivo": "assets/audio/rewrite-the-stars.mp3",
       "titulo": "Rewrite the Stars · versión acelerada"
     },
     {
-      "archivo": "assets/audio/photograph.mp3",
-      "titulo": "Photograph · Ed Sheeran"
+      "archivo": "assets/audio/dandelions.mp3",
+      "titulo": "Dandelions · Ruth B."
     },
     {
       "archivo": "assets/audio/first-and-last.mp3",
