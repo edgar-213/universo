@@ -1,14 +1,9 @@
-/* Primer detalle: un corazón de cera, con la rosa y la inicial de Lyly. */
-.escena-carta .sobre .sello{width:76px;height:76px;left:calc(50% - 38px);top:35%;display:block;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;transform:rotate(-8deg);transition:none;opacity:1;filter:drop-shadow(0 4px 3px #58305f55)}
-.sello-mitad{position:absolute;inset:0;display:block;transform-origin:50% 40%;will-change:transform,opacity}
-.sello-mitad svg{width:100%;height:100%;display:block}
-.sello-izquierda{clip-path:polygon(0 0,51% 0,48% 29%,54% 43%,46% 58%,52% 75%,49% 100%,0 100%)}
-.sello-derecha{clip-path:polygon(51% 0,100% 0,100% 100%,49% 100%,52% 75%,46% 58%,54% 43%,48% 29%)}
-.sello-rompiendo .sello-izquierda{animation:sello-separa-izquierda .6s cubic-bezier(.25,.7,.25,1) both}
-.sello-rompiendo .sello-derecha{animation:sello-separa-derecha .6s cubic-bezier(.25,.7,.25,1) both}
-.escena-carta .sobre.sobre-abriendo .sello{opacity:1;transform:rotate(-8deg)}
-.sobre:not(.sello-rompiendo):hover .sello{filter:drop-shadow(0 4px 3px #58305f55) drop-shadow(0 0 8px #f7c5e755)}
-@keyframes sello-separa-izquierda{0%{transform:none;opacity:1}30%{transform:translate(-2px,0) rotate(-3deg);opacity:1}100%{transform:translate(-14px,14px) rotate(-16deg) scale(.92);opacity:0}}
-@keyframes sello-separa-derecha{0%{transform:none;opacity:1}30%{transform:translate(2px,0) rotate(3deg);opacity:1}100%{transform:translate(14px,10px) rotate(17deg) scale(.92);opacity:0}}
+/* El corazón se aparta entero y vuelve a sellar la carta. */
+.escena-carta .sobre .sello{width:76px;height:76px;left:calc(50% - 38px);top:35%;display:block;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;transform:translate(0,0) rotate(-8deg);transition:transform .65s cubic-bezier(.22,.8,.25,1);opacity:1;filter:drop-shadow(0 4px 3px #58305f55);pointer-events:none}
+.sello-cera{position:absolute;inset:0;display:block}
+.sello-cera svg{width:100%;height:100%;display:block}
+.escena-carta .sobre.sobre-abriendo .sello{opacity:1;transform:translate(0,0) rotate(-8deg)}
+.escena-carta .sobre.sello-apartado .sello{transform:translate(-115%,85%) rotate(-19deg) scale(.93);opacity:1}
+.sobre:not(.sello-apartado):hover .sello{filter:drop-shadow(0 4px 3px #58305f55) drop-shadow(0 0 8px #f7c5e755)}
 @media(max-width:399px){.escena-carta .sobre .sello{width:64px;height:64px;left:calc(50% - 32px)}}
-@media(prefers-reduced-motion:reduce){.sello-rompiendo .sello-mitad{animation:none;opacity:0}.sello-mitad{will-change:auto}}
+@media(prefers-reduced-motion:reduce){.escena-carta .sobre .sello{transition:none}}

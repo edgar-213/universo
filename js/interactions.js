@@ -128,10 +128,8 @@ function iniciarDetalles() {
   sello.replaceChildren();
   sello.setAttribute('aria-hidden', 'true');
   const cera = '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><radialGradient id="cera-lyly-ID" cx=".3" cy=".2"><stop stop-color="#e6acd0"/><stop offset=".55" stop-color="#b877ac"/><stop offset="1" stop-color="#754582"/></radialGradient></defs><path d="M50 89C39 79 6 59 6 32C6 8 35 1 50 23C65 1 94 8 94 32C94 59 61 79 50 89Z" fill="url(#cera-lyly-ID)" stroke="#f0c6dd" stroke-width="2"/><path d="M50 81C35 68 14 53 14 33C14 16 36 11 50 33C64 11 86 16 86 33C86 53 65 68 50 81Z" stroke="#f9d8d1" stroke-opacity=".65"/><path d="M49 51V39m0 9q-12-1-14-9 11-1 14 9m0-4q12-1 14-9-11-1-14 9" stroke="#f9dcc1" stroke-width="1.5"/><path d="M49 40C30 38 31 23 41 25C43 16 59 18 59 27C71 31 61 42 49 40Z" fill="#eac2d9" stroke="#fff0dd" stroke-width="1.2"/><path d="M41 29q9-9 15 0t-10 6q-5-6 5-6" stroke="#a66d9f" stroke-width="1.6"/><text x="50" y="70" fill="#ffe9d4" text-anchor="middle" font-family="Georgia,serif" font-size="23" font-style="italic">L</text></svg>';
-  ['izquierda', 'derecha'].forEach((lado,i) => {
-    const mitad = crear('span', 'sello-mitad sello-' + lado);
-    mitad.innerHTML = cera.replaceAll('ID', String(i)); sello.append(mitad);
-  });
+  const ceraEntera = crear('span', 'sello-cera');
+  ceraEntera.innerHTML = cera.replaceAll('ID', 'entero'); sello.append(ceraEntera);
   const direccion = sobre.lastElementChild;
   direccion.className = 'direccion-carta';
   direccion.replaceChildren(crear('span', 'destinataria-carta', 'Para mi Lyly'), crear('span', 'remitente-carta', 'De tu simple mortal'));
@@ -185,8 +183,8 @@ function iniciarDetalles() {
     try {
       if (abrir) {
         if (!selloAbierto) {
-          sobre.classList.add('sello-rompiendo');
-          if (!sinMovimiento.matches) await esperar(460);
+          sobre.classList.add('sello-apartado');
+          if (!sinMovimiento.matches) await esperar(620);
           sobre.classList.add('sobre-abriendo');
           if (!sinMovimiento.matches) await esperar(850);
           selloAbierto = true;
@@ -220,13 +218,19 @@ function iniciarDetalles() {
         ], {duration:480,easing:'ease-in'}).finished.catch(() => {});
         papel.hidden = true; sobre.hidden = false;
         escena.classList.remove('carta-en-lectura');
-        sobre.classList.remove('sobre-abriendo', 'sobre-listo', 'sobre-extrayendo', 'sello-rompiendo'); sobre.setAttribute('aria-expanded', 'false');
+        sobre.setAttribute('aria-expanded', 'false');
         selloAbierto = false; secreto.open = false;
         sobre.setAttribute('aria-label', 'Abrir el sello de la carta para Lyly');
         pista.textContent = 'Tu carta está guardada. Puedes volver a abrirla cuando quieras.';
+        // Reaparece con la solapa abierta y el corazón todavía apartado.
         if (!sinMovimiento.matches && sobre.animate) await sobre.animate([
           {opacity:0,transform:'translateY(12px)'}, {opacity:1,transform:'translateY(0)'}
         ], {duration:350,easing:'ease-out'}).finished.catch(() => {});
+        sobre.classList.remove('sobre-abriendo', 'sobre-listo', 'sobre-extrayendo');
+        if (!sinMovimiento.matches) await esperar(720);
+        // Una vez cerrada la solapa, vuelve el corazón completo a su lugar.
+        sobre.classList.remove('sello-apartado');
+        if (!sinMovimiento.matches) await esperar(650);
         if (!$('#carta').hidden) { sobre.focus({preventScroll:true}); sobre.scrollIntoView({block:'center',behavior:sinMovimiento.matches?'auto':'smooth'}); }
       }
     } finally { cartaEnMovimiento = false; }

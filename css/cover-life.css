@@ -1,0 +1,11 @@
+.portada-arte .portada-ilustracion-viva{width:100%;display:block;aspect-ratio:15/11;filter:drop-shadow(0 0 18px #b05add30);overflow:visible}
+.portada-viva .portada-tallo{transform-origin:300px 214px;animation:tallo-portada 1.5s .2s cubic-bezier(.2,.8,.2,1) both}
+.portada-viva .portada-petalos{transform-origin:302px 142px;animation:flor-portada 2s .8s cubic-bezier(.2,.7,.2,1) both}
+.portada-mensajera{position:absolute;top:0;left:0;width:32px;height:32px;pointer-events:none;z-index:5;filter:drop-shadow(0 3px 3px #170b2c45)}
+.portada-mensajera[hidden]{display:none!important}
+.portada-mensajera svg{width:100%;height:100%;overflow:visible}
+.portada-mensajera .abeja-alas{animation-play-state:paused}
+.portada-mensajera.mensajera-volando .abeja-alas{animation-play-state:running}
+@keyframes tallo-portada{from{opacity:0;transform:scaleY(.03)}to{opacity:1;transform:scaleY(1)}}
+@keyframes flor-portada{0%{opacity:0;transform:scale(.12,.45) rotate(-10deg)}25%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+@media(prefers-reduced-motion:reduce){.portada-viva .portada-tallo,.portada-viva .portada-petalos,.portada-mensajera .abeja-alas{animation:none}}
