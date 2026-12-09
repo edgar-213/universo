@@ -1,0 +1,30 @@
+.suenos-compartidos{max-width:620px;margin:1.5rem auto 2.5rem;padding:clamp(16px,4vw,28px);border:1px solid #ceabe34d;border-radius:26px;background:radial-gradient(ellipse at 90% 0,#c997df20,transparent 65%),#21162f66;box-shadow:0 15px 45px #10081f26;overflow:hidden;text-align:center}
+.espacio-acceso{padding:14px;margin:0 0 16px;border:1px solid #c5a3df42;border-radius:18px;background:#bb89cf10}
+.espacio-estado{font:400 12px/1.7 var(--texto);color:#ddc7e8;margin:0 0 10px}
+.espacio-salir{display:block;margin:8px auto 0;padding:8px 12px;min-height:40px;border:0;background:transparent;color:#c6a8d7;font:400 12px var(--texto);cursor:pointer}
+.espacio-acceso [hidden]{display:none!important}
+.sueno-cumplido:disabled{opacity:.5;cursor:default}
+.suenos-etiqueta{font:500 10px/1.6 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:#d1acd9;margin:0 0 .6rem}
+.suenos-compartidos h3{font:500 clamp(28px,7vw,38px)/1.2 var(--titulo);color:#efd4f4;margin:0 0 .7rem}
+.suenos-intro{font:400 14px/1.8 var(--texto);color:#d6c6e2;max-width:44ch;margin:0 auto 1.2rem}
+.suenos-cinta{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:20px}
+.suenos-cinta::-webkit-scrollbar{display:none}
+.sueno-tarjeta{position:relative;flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;border:1px solid #c4a0d43b;border-radius:20px;padding:22px 18px;background:linear-gradient(155deg,#5131634d,#261a37);display:flex;align-items:center;flex-direction:column;overflow:hidden;transition:border-color .4s,background .4s}
+.sueno-icono{display:grid;place-items:center;width:64px;height:64px;border:1px solid #ddb2ee55;border-radius:50%;background:radial-gradient(#cf9de92b,transparent);color:#e7c0ef;box-shadow:0 0 25px #bb82d513;margin-bottom:12px}
+.sueno-icono svg{width:32px;height:32px}
+.sueno-numero{font:400 10px/1.6 var(--texto);letter-spacing:.1em;color:#bb9fc9;margin:0 0 8px}
+.sueno-tarjeta h4{font:500 27px/1.2 var(--titulo);color:#f0d8f6;margin:0 0 12px;text-wrap:balance}
+.sueno-palabras{font:400 14px/1.85 var(--texto);color:#e2d5e9;margin:0 auto 20px;max-width:38ch;flex:1}
+.sueno-cumplido{font:500 12px/1.5 var(--texto);color:#edd8f5;background:#bd8dd524;border:1px solid #cda5e060;border-radius:24px;min-height:44px;padding:10px 16px;cursor:pointer}
+.sueno-vivido{border-color:#e3b6e894;background:linear-gradient(155deg,#77447a44,#302039)}
+.sueno-vivido .sueno-cumplido{background:#ce9bdd38;border-color:#e2b7ecaa}
+.suenos-controles{display:flex;align-items:center;justify-content:space-between;margin:14px 0;gap:12px;color:#c7acd7;font:400 12px var(--texto)}
+.suenos-controles button{width:44px;height:44px;border:1px solid #c59bda55;border-radius:50%;background:#a578c01c;color:#efd3f6;font-size:20px;cursor:pointer}
+.suenos-controles button:disabled{opacity:.3;cursor:default}
+.suenos-estado{font:400 12px/1.7 var(--texto);color:#e0c2eb;margin:.6rem 0}
+.suenos-nota{font:400 10px/1.7 var(--texto);color:#b29ac2;margin:.6rem auto 0;max-width:43ch}
+.suenos-compartidos button:focus-visible,.suenos-cinta:focus-visible{outline:2px solid #e9c3f5;outline-offset:-3px}
+.sueno-destello{position:absolute;bottom:40px;color:#efc3ed;font-size:20px;pointer-events:none;animation:sueno-celebrar 1.2s ease-out both}
+@keyframes sueno-celebrar{from{opacity:0;transform:translate(0,0) scale(.5)}25%{opacity:1}to{opacity:0;transform:translate(var(--salto),-150px) scale(1.2)}}
+@media(max-width:380px){.sueno-tarjeta{padding:18px 14px}.sueno-tarjeta h4{font-size:25px}.sueno-icono{width:52px;height:52px}.sueno-palabras{font-size:13px;line-height:1.8}.suenos-intro{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sueno-tarjeta{transition:none}.sueno-destello{animation:none;display:none}}
