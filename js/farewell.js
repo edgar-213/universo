@@ -15,8 +15,51 @@
     $('#cierre-promesa').hidden=false;
   });
   if(window.CIERRE.audio){
-    const voz=$('#cierre-voz');voz.hidden=false;
-    voz.append(Sonido.crearTarjeta({archivo:window.CIERRE.audio,titulo:'Esto también quería decírtelo mirándote a los ojitos',descripcion:'Un mensaje de tu simple mortal. Escúchalo cuando quieras.'}));
+    const caja=$('#cierre-voz');caja.hidden=false;detalle.insertBefore(caja,$('#cierre-prosa'));
+    const audio=document.createElement('audio');audio.id='grabacion-final';audio.controls=true;audio.preload='metadata';audio.src=window.CIERRE.audio;
+    audio.setAttribute('aria-label','Mensaje de tu simple mortal para esta nueva etapa');
+    const estado=crear('p','cierre-voz-estado','Al abrir este mensaje escucharás mi voz. Puedes pausarla cuando quieras.');estado.setAttribute('aria-live','polite');
+    caja.append(crear('p','cierre-voz-titulo','Esto también quería decírtelo mirándote a los ojitos'),audio,estado);
+    Sonido.prepararVoz(audio);
+    const resumen=detalle.querySelector('summary');
+    resumen.replaceChildren(document.createTextNode('Abrir mensaje y escuchar mi voz'),crear('span','','♡'));
+    resumen.lastChild.setAttribute('aria-hidden','true');
+    let fin=null,ciclo=0,leido=false;
+    const cancelarCierre=()=>{ciclo++;fin?.cancel();fin=null;};
+    const pausar=()=>{audio.pause();};
+    resumen.addEventListener('click',()=>{
+      cancelarCierre();
+      if(detalle.open){pausar();return;}
+      // Se inicia dentro del toque para que también funcione en celulares.
+      audio.currentTime=0;
+      estado.textContent='Preparando mi mensaje para ti…';
+      Sonido.tocarVoz(audio).catch(()=>{estado.textContent='Pulsa reproducir para escucharme. También puedes leer a tu ritmo.';});
+    });
+    detalle.addEventListener('toggle',()=>{if(!detalle.open){cancelarCierre();pausar();}});
+    audio.addEventListener('playing',()=>{estado.textContent='Mi voz para ti. La música queda bajita mientras me escuchas.';});
+    audio.addEventListener('pause',()=>{if(!audio.ended)estado.textContent='En pausa. Sigue cuando tú quieras, mi Lyly.';});
+    audio.addEventListener('error',()=>{estado.textContent='No se pudo cargar mi grabación. Puedes leer el mensaje y volver a intentarlo.';});
+    audio.addEventListener('ended',async()=>{
+      cancelarCierre();const actual=ciclo;leido=true;
+      estado.textContent='Con todo mi amor, tu simple mortal. Puedes volver a escucharme.';
+      if(!detalle.open||vista.hidden)return;
+      const contenido=$('#cierre-prosa');
+      if(!sinMovimiento.matches){
+        fin=contenido.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-6px)'}],{duration:650,easing:'ease-in-out',fill:'forwards'});
+        await fin.finished.catch(()=>{});
+      }
+      if(actual!==ciclo||vista.hidden)return;
+      const teniaFoco=detalle.contains(document.activeElement);
+      detalle.open=false;fin?.cancel();fin=null;
+      resumen.replaceChildren(document.createTextNode('Volver a abrir y escuchar'),crear('span','','♡'));
+      resumen.lastChild.setAttribute('aria-hidden','true');
+      if(teniaFoco)resumen.focus({preventScroll:true});
+      if(resumen.getBoundingClientRect().bottom<0)resumen.scrollIntoView({block:'center',behavior:sinMovimiento.matches?'auto':'smooth'});
+    });
+    new MutationObserver(()=>{
+      if(vista.hidden){cancelarCierre();pausar();detalle.open=false;}
+      else if(leido)estado.textContent='Puedes abrirlo otra vez: mi mensaje empieza desde el principio.';
+    }).observe(vista,{attributes:true,attributeFilter:['hidden']});
   }
   const encender=()=>vista.classList.toggle('cierre-visible',!vista.hidden);
   new MutationObserver(encender).observe(vista,{attributes:true,attributeFilter:['hidden']});encender();

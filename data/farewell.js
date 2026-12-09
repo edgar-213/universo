@@ -1,6 +1,6 @@
-/* Cuando tengas la grabación, indica aquí su ruta. Nunca se reproduce sola. */
+/* La grabación comienza al abrir el mensaje final y puede repetirse. */
 window.CIERRE = {
-  audio: '',
+  audio: 'assets/audio/Nuevo_proyecto.m4a',
   parrafos: [
     'Mi Lyly:',
     'Terminaste la secundaria y ahora tienes delante caminos que quizá emocionan y también asustan un poquito. Medicina humana o enfermería; estudiar aquí, en tu pueblo o en otra ciudad… No tienes que tener todas las respuestas hoy, mi niña.',

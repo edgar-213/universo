@@ -32,6 +32,10 @@
 .cierre-promesa .cierre-firma{font:italic 1.5rem/1.5 var(--titulo);margin-top:2.3rem;color:#d0b3df}
 .cierre-volver{display:inline-block;font-size:.75rem;margin-top:2rem;color:#bda2cc}
 .cierre-voz{margin:1.5rem 0;text-align:left}
+.cierre-mensaje .cierre-voz{margin:1.2rem clamp(1.2rem,5vw,2.5rem) 0;padding:1rem;border:1px solid #d7b2e333;border-radius:18px;background:#c299db0d}
+.cierre-voz-titulo{font:italic 1.1rem/1.5 var(--titulo);color:#e5c5ec;margin:0 0 .9rem}
+.cierre-voz audio{display:block;width:100%;height:44px;max-width:100%;color-scheme:dark;border-radius:25px}
+.cierre-voz-estado{font:.7rem/1.7 var(--texto);color:#c4a5d0;margin:.7rem 0 0}
 .cierre-mensaje summary:focus-visible,.florecer-futuro:focus-visible{outline:2px solid #e8c8f7;outline-offset:4px}
 .cierre-semilla[hidden],.cierre-promesa[hidden],.cierre-voz[hidden]{display:none!important}
 @keyframes estrella-despedida{from{opacity:.15;filter:drop-shadow(0 0 0 transparent)}to{opacity:1;filter:drop-shadow(0 0 5px #eabcf0)}}

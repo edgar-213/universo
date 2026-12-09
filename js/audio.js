@@ -11,7 +11,20 @@ const Sonido = (() => {
   try { const v = localStorage.getItem("rosa-volumen"); if (v !== null && Number.isFinite(Number(v))) volumen = Math.min(1, Math.max(0, Number(v))); } catch {}
   if (disponible) { musica.src = canciones[0].archivo; musica.loop = false; musica.preload = "auto"; }
 
-  const nivel = () => { musica.volume = Math.min(1, Math.max(0, volumen * ambienteFinal * (voz ? .2 : 1) * ganancia)); };
+  let atenuacion=1,objetivoVoz=1,rampaVoz=null;
+  const aplicarNivel=()=>{musica.volume=Math.min(1,Math.max(0,volumen*ambienteFinal*atenuacion*ganancia));};
+  const nivel = () => {
+    const destino=voz?.12:1;
+    if(destino===objetivoVoz){aplicarNivel();return;}
+    objetivoVoz=destino;cancelAnimationFrame(rampaVoz);
+    const desde=atenuacion,inicio=performance.now();
+    const paso=ahora=>{
+      const t=Math.min(1,(ahora-inicio)/550);
+      atenuacion=desde+(destino-desde)*(t*t*(3-2*t));aplicarNivel();
+      if(t<1)rampaVoz=requestAnimationFrame(paso);
+    };
+    rampaVoz=requestAnimationFrame(paso);
+  };
   const ambientarFinal = activo => { ambienteFinal = activo ? .55 : 1; nivel(); };
   const suavizar = () => {
     const restante = musica.duration - musica.currentTime;
@@ -55,6 +68,13 @@ const Sonido = (() => {
   function vigilar(audio) {
     const soltar = () => { if (voz === audio && (audio.paused || audio.ended || audio.error)) { voz = null; nivel(); } };
     ["pause", "ended", "error"].forEach((ev) => audio.addEventListener(ev, soltar));
+  }
+  function prepararVoz(audio) {
+    vigilar(audio);
+    audio.addEventListener('play',()=>{
+      if(voz&&voz!==audio)callarVoz();
+      voz=audio;nivel();
+    });
   }
 
   let bienvenida = null;
@@ -139,5 +159,5 @@ const Sonido = (() => {
     Tocadiscos.iniciar(musica,canciones,i=>{if(i===pista)tocarMusica();else cambiarCancion(i-pista);});
     pintar();
   }
-  return { iniciar, comenzar, callarVoz, crearTarjeta, ambientarFinal };
+  return { iniciar, comenzar, callarVoz, crearTarjeta, ambientarFinal, tocarVoz, prepararVoz };
 })();
