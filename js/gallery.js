@@ -41,5 +41,6 @@ const Galeria = (() => {
     visor.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") mostrar(actual - 1); if (e.key === "ArrowRight") mostrar(actual + 1); });
     deslizar(visor, (d) => mostrar(actual + d));
   }
-  return { iniciar, cerrar };
+  const abrir = i => { mostrar(i); $('#visor').showModal(); };
+  return { iniciar, cerrar, abrir };
 })();
