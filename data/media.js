@@ -1,4 +1,3 @@
-/* Fotos y sonidos del universo de Lyly. El campo audio de cada foto permite añadir una grabación. */
 window.MEDIA = {
   "especiales": {
     "promocion": "assets/images/recuerdos/WhatsApp Image 2026-12-06 at 3.11.13 AM.jpeg",
@@ -177,6 +176,14 @@ window.MEDIA = {
     {
       "archivo": "assets/audio/rewrite-the-stars.mp3",
       "titulo": "Rewrite the Stars · versión acelerada"
+    },
+    {
+      "archivo": "assets/audio/photograph.mp3",
+      "titulo": "Photograph · Ed Sheeran"
+    },
+    {
+      "archivo": "assets/audio/first-and-last.mp3",
+      "titulo": "First And Last · 4BOUT"
     }
   ]
 };

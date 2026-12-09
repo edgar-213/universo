@@ -1,4 +1,14 @@
 .jardin-recuerdos{max-width:680px;margin-inline:auto}
+.jardin-recuerdos>summary{display:flex;align-items:center;gap:.75rem;position:relative;isolation:isolate;list-style:none;border:1px solid #c5a0dc40;border-radius:20px;padding:1rem;margin:.8rem 0;background:linear-gradient(120deg,#bf8fde18,#4a2b6410);font:italic 1.15rem/1.4 var(--titulo);transition:border-color .4s,box-shadow .5s,background .5s}
+.jardin-recuerdos>summary::-webkit-details-marker{display:none}
+.jardin-recuerdos>summary>span:nth-child(2){flex:1;min-width:0;text-wrap:balance}
+.recuerdos-llave{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #dbb7ec66;border-radius:50%;background:#ba83da19;color:#edd4f6;font:24px/1 var(--titulo);transition:transform .7s,box-shadow .7s}
+.recuerdos-chevron{font:22px/1 var(--texto);transition:transform .6s;color:#c9a4df}
+.recuerdos-abiertos>summary{border-color:#d2a8e889;box-shadow:0 0 22px #be86df16;background:linear-gradient(120deg,#bf8fde28,#4a2b6410)}
+.recuerdos-abiertos .recuerdos-chevron{transform:rotate(180deg)}
+.recuerdos-abiertos .recuerdos-llave{transform:rotate(-12deg);box-shadow:0 0 18px #d6a8eb50}
+.recuerdos-despliegue{position:relative;overflow:hidden;display:flow-root}
+@media(prefers-reduced-motion:reduce){.jardin-recuerdos>summary,.recuerdos-llave,.recuerdos-chevron{transition:none}}
 .jardin-recuerdos-intro{font:italic 1.25rem/1.5 var(--titulo);color:#d7b9e4;text-align:center;max-width:30ch;margin:.2rem auto 1rem}
 .dedicatorias-escena{position:relative;isolation:isolate;border:1px solid #cfa4e44d;border-radius:25px;overflow:hidden;background:#21162f;box-shadow:0 16px 45px #10091e35}
 .jardin-recuerdos .dedicatorias{position:relative;display:block;height:min(640px,72svh);min-height:340px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:#9e75af #241832;margin:0;overscroll-behavior-y:contain}
@@ -22,6 +32,7 @@
 .recuerdos-abejas[hidden]{display:none}
 .recuerdo-abeja{position:absolute;left:0;top:0;width:24px;height:24px;filter:drop-shadow(0 2px 3px #150d2330)}
 .recuerdo-abeja svg{width:100%;height:100%}
+.abejitas-amor{position:absolute;color:#ff536f;font:24px/1 var(--texto);opacity:0;filter:drop-shadow(0 0 7px #ff507c88);pointer-events:none}
 .dedicatorias-pasos{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.8rem 0 1.2rem;color:#d1b6df;font-size:.7rem}
 .dedicatorias-pasos button{font:inherit;min-height:42px;padding:.5rem .8rem;border:1px solid #c9a3dc55;border-radius:20px;background:#ac7dc51a;color:#efdaf7;cursor:pointer}
 .dedicatorias-pasos button:disabled{opacity:.35;cursor:default}
