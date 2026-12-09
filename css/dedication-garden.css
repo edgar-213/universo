@@ -33,6 +33,8 @@
 .recuerdo-abeja{position:absolute;left:0;top:0;width:24px;height:24px;filter:drop-shadow(0 2px 3px #150d2330)}
 .recuerdo-abeja svg{width:100%;height:100%}
 .abejitas-amor{position:absolute;color:#ff536f;font:24px/1 var(--texto);opacity:0;filter:drop-shadow(0 0 7px #ff507c88);pointer-events:none}
+.abejitas-corazon-vuelo{position:absolute;width:120px;height:120px;overflow:visible;pointer-events:none}
+.abejitas-corazon-vuelo path{fill:none;stroke:#ff819e;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 3px #ff648c66)}
 .dedicatorias-pasos{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.8rem 0 1.2rem;color:#d1b6df;font-size:.7rem}
 .dedicatorias-pasos button{font:inherit;min-height:42px;padding:.5rem .8rem;border:1px solid #c9a3dc55;border-radius:20px;background:#ac7dc51a;color:#efdaf7;cursor:pointer}
 .dedicatorias-pasos button:disabled{opacity:.35;cursor:default}

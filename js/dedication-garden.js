@@ -55,6 +55,7 @@
   let generacionVuelos=0;
   function volar(){
     const generacion=++generacionVuelos;
+    capa.querySelectorAll('.abejitas-corazon-vuelo').forEach(e=>e.remove());
     vuelos.forEach(a=>a.cancel());vuelos=[];
     capa.hidden=!visible||reducir.matches;
     if(capa.hidden)return;
@@ -94,25 +95,39 @@
     }
     explorar(2,[w*.08,h*.73]);explorar(3,[w*.9,h*.37],1);
     let encuentro=0;
+    const estela=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    estela.classList.add('abejitas-corazon-vuelo');estela.setAttribute('viewBox','0 0 120 120');
+    const trazo=document.createElementNS('http://www.w3.org/2000/svg','path');trazo.setAttribute('pathLength','1');estela.append(trazo);capa.append(estela);
     function pareja(origenes){
       if(generacion!==generacionVuelos)return;
-      const tipo=encuentro++%3,duracion=azar(25000,33000),cx=azar(.35,.65)*w,cy=azar(.23,.48)*h;
-      const destinos=[punto(),punto()];
+      const duracion=azar(27000,31000),lectura=tarjetas[actual].querySelector('.dedicatoria-lectura').getBoundingClientRect();
+      const referencia=despliegue.getBoundingClientRect();
+      const cx=w*.48,cy=Math.max(lectura.top-referencia.top+70,lectura.bottom-referencia.top-105);
+      const destinos=[punto(),punto()],vuelta=encuentro++;
+      const corazon=t=>{const ang=Math.PI+t*Math.PI*2;return [48*Math.pow(Math.sin(ang),3),-2.8*(13*Math.cos(ang)-5*Math.cos(2*ang)-2*Math.cos(3*ang)-Math.cos(4*ang))];};
       const animaciones=abejas.slice(0,2).map((b,i)=>{
-        const lado=i===0?1:-1;let puntos;
-        if(tipo===0){
-          puntos=[[0,...origenes[i]],[.12,...punto()],[.22,cx-lado*80,cy-45],[.29,cx-lado*55,cy-30],[.33,cx-lado*8,cy],[.36,cx-lado*15,cy+32],[.4,cx-lado*20,cy+65],[.46,cx-lado*20,cy+63],[.54,cx-lado*20,cy+60],[.65,...punto()],[.76,fx-lado*15,fy-12],[.81,fx-lado*15,fy-12],[.91,...punto()],[1,...destinos[i]]];
-        }else if(tipo===1){
-          // Se persiguen en una vuelta amplia, se separan y vuelven a cruzarse.
-          puntos=[[0,...origenes[i]],[.14,w*.18+lado*16,h*.22],[.28,w*.76+lado*18,h*.13],[.42,w*.84+lado*12,h*.61],[.57,w*.3+lado*20,h*.8],[.7,w*.12+lado*14,h*.43],[.84,...punto()],[1,...destinos[i]]];
-        }else{
-          // Una invita a la otra a bailar alrededor de la rosa.
-          puntos=[[0,...origenes[i]],[.16,...punto()],[.3,fx-lado*30,fy-65],[.42,fx-lado*22,fy-12],[.48,fx-lado*20,fy-12],[.54,fx-lado*20,fy-12],[.65,fx-lado*40,fy-70],[.8,...punto()],[1,...destinos[i]]];
-        }
-        return animar(b,ruta(puntos,tipo===0,lado),duracion);
+        const lado=i===0?1:-1;
+        const puntos=[[0,...origenes[i]],[.09,...punto()],[.14,cx-lado*55,cy-20],[.18,cx-lado*8,cy],[.22,cx-lado*17,cy+27],[.26,cx-lado*20,cy+45],[.32,cx-lado*20,cy+45],[.36,cx,cy+92.6],[.64,cx,cy+92.6],[.7,fx-lado*30,fy-40],[.76,fx-lado*13,fy-8],[.89,fx-lado*13,fy-8],[.95,...punto()],[1,...destinos[i]]];
+        const frames=ruta(puntos).map((frame,n)=>{
+          const t=n/400;
+          if(t>=.36&&t<=.64){const [dx,dy]=corazon((t-.36)/.28);frame.transform='translate('+(cx+dx*lado)+'px,'+(cy+45+dy)+'px) rotate('+(-lado*dx*.2)+'deg) scaleX('+lado+')';}
+          else if(t>=.26&&t<=.32)frame.transform='translate('+(cx-lado*20)+'px,'+(cy+45)+'px) rotate('+(-lado*8)+'deg) scaleX('+lado+')';
+          else if(t>=.76&&t<=.89)frame.transform='translate('+(fx-lado*13)+'px,'+(fy-8)+'px) rotate(0deg) scaleX('+lado+')';
+          else if(t>.18&&t<.26){const giro=Math.sin((t-.18)/.08*Math.PI)*lado*75;frame.transform=frame.transform.replace(/rotate\([^)]*\)/,'rotate('+giro+'deg)');}
+          return frame;
+        });
+        const vuelo=animar(b,frames,duracion);
+        const alas=b.querySelector('.abeja-alas');
+        if(alas)animar(alas,[{offset:0,opacity:1},{offset:.755,opacity:1},{offset:.77,opacity:.15},{offset:.88,opacity:.15},{offset:.9,opacity:1},{offset:1,opacity:1}],duracion);
+        return vuelo;
       });
-      amor.style.left=(tipo===2?fx+10:cx+10)+'px';amor.style.top=(tipo===2?fy-30:cy+42)+'px';
-      animar(amor,[{offset:0,opacity:0,transform:'translate(-50%,8px) scale(.3)'},{offset:.42,opacity:0,transform:'translate(-50%,8px) scale(.3)'},{offset:.46,opacity:tipo===1?0:1,transform:'translate(-50%,-3px) scale(1.15)'},{offset:.5,opacity:tipo===1?0:1,transform:'translate(-50%,-8px) scale(1)'},{offset:.55,opacity:0,transform:'translate(-50%,-25px) scale(.8)'},{offset:1,opacity:0}],duracion);
+      // La estela hace legible el corazón que dibujan juntas sobre la lectura.
+      estela.style.left=(cx-50)+'px';estela.style.top=(cy-5)+'px';
+      trazo.setAttribute('d',Array.from({length:101},(_,i)=>{const [x,y]=corazon(i/100);return (i?'L':'M')+(60+x)+' '+(60+y);}).join(' ')+'Z');
+      animar(trazo,[{offset:0,strokeDashoffset:1,opacity:0},{offset:.36,strokeDashoffset:1,opacity:.8},{offset:.64,strokeDashoffset:0,opacity:.85},{offset:.7,strokeDashoffset:0,opacity:0},{offset:1,strokeDashoffset:0,opacity:0}],duracion);
+      amor.style.left=(cx+10)+'px';amor.style.top=(cy+19)+'px';
+      animar(amor,[{offset:0,opacity:0,transform:'translate(-50%,5px) scale(.3)'},{offset:.26,opacity:0,transform:'translate(-50%,5px) scale(.3)'},{offset:.29,opacity:1,transform:'translate(-50%,-6px) scale(1.2)'},{offset:.33,opacity:1,transform:'translate(-50%,-10px) scale(1)'},{offset:.36,opacity:0,transform:'translate(-50%,-24px) scale(.7)'},{offset:1,opacity:0}],duracion);
+      capa.dataset.encuentro=String(vuelta+1);
       Promise.all(animaciones.map(a=>a.finished)).then(()=>pareja(destinos)).catch(()=>{});
     }
     pareja([[w*.07,h*.12],[w*.92,h*.62]]);
